@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, useMemo } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
@@ -8,7 +8,7 @@ export default function CTA() {
   const isInView = useInView(ref, { once: true, margin: '-100px' });
 
   // Stars background with depth
-  const stars = Array.from({ length: 80 }, (_, i) => ({
+  const stars = useMemo(() => Array.from({ length: 40 }, (_, i) => ({
     id: i,
     x: Math.random() * 100,
     y: Math.random() * 100,
@@ -16,7 +16,7 @@ export default function CTA() {
     delay: Math.random() * 3,
     duration: Math.random() * 2 + 2,
     depth: Math.random(),
-  }));
+  })), []);
 
   return (
     <section

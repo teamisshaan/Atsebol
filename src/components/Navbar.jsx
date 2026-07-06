@@ -19,24 +19,34 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
 
-      // Detect active section
-      const sections = navLinks.map(link => link.href.slice(1));
-      for (let i = sections.length - 1; i >= 0; i--) {
-        const el = document.getElementById(sections[i]);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= 150) {
-            setActiveSection(sections[i]);
-            return;
-          }
+    const sections = navLinks.map(link => link.href.slice(1));
+    const observerCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
         }
-      }
-      setActiveSection('');
+      });
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const observerOptions = {
+      root: null,
+      rootMargin: '-30% 0px -50% 0px',
+      threshold: 0,
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+    sections.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      observer.disconnect();
+    };
   }, []);
 
   const handleNavClick = (e, href) => {
@@ -79,14 +89,14 @@ export default function Navbar() {
               transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
               style={{
                 transformStyle: 'preserve-3d',
-                boxShadow: '0 0 20px rgba(249,115,22,0.3), 0 4px 12px rgba(249,115,22,0.2)',
+                boxShadow: '0 0 20px rgba(0, 245, 212, 0.3), 0 4px 12px rgba(0, 245, 212, 0.2)',
               }}
             >
               <span
                 className="text-midnight font-bold text-lg font-serif"
                 style={{ backfaceVisibility: 'hidden' }}
               >
-                L
+                A
               </span>
               <span
                 className="text-midnight font-bold text-lg font-serif absolute inset-0 flex items-center justify-center"
@@ -96,7 +106,7 @@ export default function Navbar() {
               </span>
             </motion.div>
             <span className="text-xl font-serif font-bold tracking-wider text-white group-hover:text-gold-light transition-colors duration-300">
-              LITHERA
+              ATSEBOL
             </span>
           </motion.a>
 

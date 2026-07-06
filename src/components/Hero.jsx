@@ -1,4 +1,4 @@
-import { useRef, useState, useCallback } from 'react';
+import { useRef, useState, useCallback, useMemo } from 'react';
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
@@ -36,7 +36,7 @@ export default function Hero() {
   }, [mouseX, mouseY]);
 
   // Floating orb particles with depth layers
-  const particles = Array.from({ length: 35 }, (_, i) => ({
+  const particles = useMemo(() => Array.from({ length: 35 }, (_, i) => ({
     id: i,
     size: Math.random() * 6 + 2,
     x: Math.random() * 100,
@@ -45,7 +45,7 @@ export default function Hero() {
     delay: Math.random() * 5,
     depth: Math.random(), // 0 = far, 1 = near
     blur: Math.random() > 0.7,
-  }));
+  })), []);
 
   return (
     <section
@@ -66,8 +66,8 @@ export default function Hero() {
               left: `${p.x}%`,
               top: `${p.y}%`,
               background: p.blur
-                ? `radial-gradient(circle, rgba(249,115,22,0.4), rgba(249,115,22,0.1))`
-                : `rgba(249,115,22,${0.1 + p.depth * 0.2})`,
+                ? `radial-gradient(circle, rgba(0, 245, 212, 0.4), rgba(0, 245, 212, 0.1))`
+                : `rgba(0, 245, 212, ${0.1 + p.depth * 0.2})`,
               filter: p.blur ? `blur(${2 + p.depth * 3}px)` : 'none',
               zIndex: Math.floor(p.depth * 3),
             }}
@@ -93,7 +93,7 @@ export default function Hero() {
           animate={{ scale: [1, 1.2, 1], opacity: [0.03, 0.06, 0.03] }}
           transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full"
-          style={{ background: 'radial-gradient(circle, rgba(249,115,22,0.04) 0%, transparent 70%)' }}
+          style={{ background: 'radial-gradient(circle, rgba(0, 245, 212, 0.04) 0%, transparent 70%)' }}
         />
       </motion.div>
 
@@ -187,7 +187,7 @@ export default function Hero() {
             >
               <motion.a
                 href="#ingredients"
-                whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(249,115,22,0.3), 0 20px 40px rgba(249,115,22,0.15)' }}
+                whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(0, 245, 212, 0.3), 0 20px 40px rgba(0, 245, 212, 0.15)' }}
                 whileTap={{ scale: 0.95 }}
                 className="btn-premium px-8 py-4 bg-gradient-to-r from-gold to-gold-light text-midnight font-semibold text-sm tracking-widest uppercase rounded-full transition-all duration-300"
               >
@@ -195,7 +195,7 @@ export default function Hero() {
               </motion.a>
               <motion.a
                 href="#about"
-                whileHover={{ scale: 1.05, borderColor: 'rgba(249,115,22,0.5)' }}
+                whileHover={{ scale: 1.05, borderColor: 'rgba(0, 245, 212, 0.5)' }}
                 whileTap={{ scale: 0.95 }}
                 className="px-8 py-4 border border-gold/30 text-gold-light font-medium text-sm tracking-widest uppercase rounded-full hover:bg-gold/5 transition-all duration-300 backdrop-blur-sm"
               >
@@ -243,14 +243,14 @@ export default function Hero() {
               {/* 3D depth shadow beneath */}
               <motion.div
                 style={{ rotateX: 0, rotateY: 0, transform: 'translateZ(-40px)' }}
-                className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[75%] h-12 bg-gold/8 blur-3xl rounded-full"
+                className="absolute -bottom-10 left-1/2 -translate-x-1/2 w-[75%] h-12 bg-emerald/15 blur-3xl rounded-full"
               />
 
               {/* Floating orbiting particles around the card */}
               {[0, 1, 2].map((i) => (
                 <motion.div
                   key={i}
-                  className="absolute w-2 h-2 rounded-full bg-gold/30"
+                  className="absolute w-2 h-2 rounded-full bg-emerald/30"
                   style={{
                     top: '50%',
                     left: '50%',
@@ -267,7 +267,7 @@ export default function Hero() {
                   }}
                 >
                   <motion.div
-                    className="w-1.5 h-1.5 rounded-full bg-gold/40 blur-[1px]"
+                    className="w-1.5 h-1.5 rounded-full bg-emerald/50 blur-[1px]"
                     style={{
                       position: 'absolute',
                       top: `${-60 - i * 25}px`,
@@ -288,12 +288,12 @@ export default function Hero() {
 
               {/* Product Box Image */}
               <motion.img
-                src="/lithera-box.png"
-                alt="Lithera Tablet - Ayurvedic Kidney Care Product Box"
+                src="/atsebol-box.png"
+                alt="Atsebol Active Gel - Ayurvedic Joint & Muscle Relief Product Box"
                 className="w-[420px] max-w-full rounded-lg"
                 style={{
                   transform: 'translateZ(50px)',
-                  filter: 'drop-shadow(0 25px 60px rgba(249,115,22,0.2)) drop-shadow(0 10px 20px rgba(0,0,0,0.1))',
+                  filter: 'drop-shadow(0 25px 60px rgba(0, 245, 212, 0.2)) drop-shadow(0 10px 20px rgba(0,0,0,0.15))',
                 }}
                 animate={{
                   y: [0, -10, 0],

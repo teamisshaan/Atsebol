@@ -1,7 +1,7 @@
 {
   "navbar": {
     "about": "About",
-    "science": "Science",
+    "science": "Mechanism",
     "ingredients": "Ingredients",
     "benefits": "Benefits",
     "faq": "FAQ",
@@ -9,162 +9,154 @@
   },
   "hero": {
     "ayurvedicPath": "The Ayurvedic path to",
-    "lithera": "Lithera",
-    "ayurvedicTablet": "Ayurvedic Tablet",
-    "naturalKidneyWellness": "Natural Kidney Wellness.",
-    "description": "A time-honoured Ayurvedic formulation designed to support urinary tract health, dissolve kidney stones, and restore renal vitality naturally.",
+    "lithera": "Atsebol",
+    "ayurvedicTablet": "Active Gel",
+    "naturalKidneyWellness": "Advanced Joint & Muscle Relief.",
+    "description": "A potent Ayurvedic formulation engineered to fast-track recovery, relieve muscle stiffness, reduce swelling, and restore complete joint mobility naturally.",
     "exploreIngredients": "Explore Ingredients",
-    "learnMore": "Learn More",
+    "learnMore": "Interactive Demo",
     "scroll": "Scroll",
     "floatingLabels": {
-      "gokhru": "Gokhru",
-      "punarnava": "Punarnava",
-      "shilajit": "Shilajit",
-      "pashanbhed": "Pashanbhed"
+      "gokhru": "Wintergreen",
+      "punarnava": "Camphor",
+      "shilajit": "Eucalyptus",
+      "pashanbhed": "Peppermint"
     }
   },
   "about": {
-    "subtitle": "About Lithera",
-    "title1": "The Art of ",
-    "title2": "Renal Wellness.",
-    "description": "Lithera Tablet harmonises the power of 9 potent Ayurvedic herbs to deliver comprehensive kidney and urinary tract support — dissolving stones, reducing inflammation, and promoting diuretic action naturally.",
+    "subtitle": "About Atsebol",
+    "title1": "The Power of ",
+    "title2": "Rapid Recovery.",
+    "description": "Atsebol Active Gel harmonises 7 potent herbal oils and active ingredients to deliver fast-acting, deep-penetrating relief from joint stiffness, muscle soreness, and physical fatigue. Non-greasy, pleasant smelling, and 100% natural.",
     "features": {
       "f1": {
-        "title": "Ancient Wisdom",
-        "desc": "Rooted in centuries-old Ayurvedic traditions, each ingredient is chosen for proven therapeutic benefits."
+        "title": "Dual Action",
+        "desc": "Starts with a cooling menthol sensation to calm pain, followed by a gentle warming effect to stimulate blood flow and recovery."
       },
       "f2": {
-        "title": "Clinically Researched",
-        "desc": "Each herb is backed by modern pharmacological studies validating its efficacy in kidney health."
+        "title": "Deep Penetration",
+        "desc": "Wintergreen and eucalyptus oils act as natural penetration enhancers, delivering active compounds directly to joint cavities."
       },
       "f3": {
-        "title": "100% Natural",
-        "desc": "Pure herbal extracts with no synthetic chemicals, preservatives, or artificial additives."
+        "title": "100% Pure & Safe",
+        "desc": "Formulated with pure herbal extracts, containing no artificial colors, mineral oils, or synthetic chemical stabilizers."
       }
     },
     "stats": {
-      "s1": { "value": "9", "label": "Herbal Ingredients" },
-      "s2": { "value": "525mg", "label": "Total Potency" },
+      "s1": { "value": "7", "label": "Active Botanicals" },
+      "s2": { "value": "205mg", "label": "Active Potency/g" },
       "s3": { "value": "100%", "label": "Natural Formula" },
-      "s4": { "value": "0", "label": "Side Effects" }
+      "s4": { "value": "30g", "label": "Pack Size" }
     }
   },
   "science": {
-    "subtitle": "How It Works",
-    "title1": "The Path to",
-    "title2": "Kidney Wellness.",
-    "description": "Lithera works through a 4-stage mechanism of action, each phase building upon the last to deliver comprehensive renal support.",
+    "subtitle": "Mechanism of Action",
+    "title1": "How Atsebol",
+    "title2": "Relieves Pain.",
+    "description": "Atsebol works through a highly effective 4-stage topical mechanism, targeting pain right at the source and accelerating tissue healing.",
     "steps": {
       "s1": {
-        "title": "Lithotriptic Action",
-        "subtitle": "Breaking Down Stones",
-        "desc": "Varun Chhal and Pashanbhed work synergistically to fragment kidney and bladder calculi, dissolving calcium oxalate and phosphate deposits through enzymatic action."
+        "title": "Rapid Absorption",
+        "subtitle": "Deep Skin Penetration",
+        "desc": "Kapoor and Nilgiri oil act as organic carriers, dilating blood vessels and allowing the gel's active compounds to penetrate deep into muscles, ligaments, and joints within minutes."
       },
       "s2": {
-        "title": "Diuretic Flush",
-        "subtitle": "Cleansing the Urinary Tract",
-        "desc": "Gokhru, Punarnava, and Apamarga increase urine output naturally, flushing stone debris, toxins, and microbial pathogens from the kidneys and urinary tract."
+        "title": "Cooling Sensation",
+        "subtitle": "Numbing Pain Signals",
+        "desc": "Pudina Satva (peppermint extract) provides an immediate cooling effect. This drop in local temperature stimulates cold receptors, blocking pain signals sent to the brain."
       },
       "s3": {
-        "title": "Anti-Inflammatory Shield",
-        "subtitle": "Soothing Inflammation",
-        "desc": "Palash Pushp and Punarnava reduce renal and bladder inflammation, relieving burning micturition, dysuria, and recurrent urinary tract infections."
+        "title": "Warming & Circulation",
+        "subtitle": "Flushing Out Toxins",
+        "desc": "Mircha (capsicum oil) and Gandhapura oil generate a soothing warming sensation. This dilutes local capillaries, boosting blood flow to flush lactic acid and reduce muscle soreness."
       },
       "s4": {
-        "title": "Cellular Rejuvenation",
-        "subtitle": "Restoring Renal Vitality",
-        "desc": "Shilajit's fulvic acid and Kulthi's antioxidant compounds revitalise damaged kidney nephrons, enhance glomerular filtration rate, and promote long-term renal health."
+        "title": "Reducing Inflammation",
+        "subtitle": "Long-Term Joint Mobility",
+        "desc": "Salai Guggul and Devdaru oil release potent natural anti-inflammatory compounds, reducing swelling, healing micro-tears in muscle fibers, and increasing joint lubrication."
       }
     }
   },
   "ingredients": {
     "subtitle": "Composition",
-    "title1": "Nature",
-    "title2": "in every molecule.",
-    "description": "We combined the wisdom of Ayurveda and the precision of modern pharmacology to create a synergistic formulation for your kidneys.",
-    "totalTitle": "Total active ingredients per tablet",
-    "totalValue": "525 mg + Excipients q.s.",
+    "title1": "7 Potent Herbs",
+    "title2": "in every gram.",
+    "description": "We blended cold-pressed therapeutic oils with pure herbal extracts to create a highly potent, synergistic pain relief gel.",
+    "totalTitle": "Total active ingredients per gram",
+    "totalValue": "205 mg + Excipients q.s.",
     "items": {
       "i1": {
-        "name": "Varun Chhal",
-        "desc": "A powerful lithotriptic herb that breaks down urinary calculi and prevents stone recurrence. It strengthens bladder tone and promotes healthy urination."
+        "name": "Gandhapura Oil",
+        "desc": "Wintergreen oil contains 98% methyl salicylate, a natural aspirin-like compound that blocks pain enzymes and reduces joint inflammation."
       },
       "i2": {
-        "name": "Gokhru",
-        "desc": "Known as \"Small Caltrops\", this herb acts as a natural diuretic and soothing agent for the urinary tract, easing burning sensations and painful urination."
+        "name": "Devdaru Oil",
+        "desc": "Himalayan Cedar oil relieves muscle spasms and stiffness. It has been used for centuries to manage arthritic pain and joint soreness."
       },
       "i3": {
-        "name": "Punarnava",
-        "desc": "The \"Rejuvenator\" herb — a potent anti-inflammatory and diuretic that reduces kidney swelling, flushes toxins, and supports renal tissue regeneration."
+        "name": "Salai Guggul Oil",
+        "desc": "Boswellia serrata is a powerhouse anti-inflammatory herb. It prevents cartilage breakdown and improves blood supply to joints."
       },
       "i4": {
-        "name": "Kulthi",
-        "desc": "Horse gram powder, a traditional remedy celebrated for its ability to dissolve kidney stones and reduce urinary calcium oxalate crystal formation."
+        "name": "Nilgiri Oil",
+        "desc": "Eucalyptus oil acts as a powerful vasodilator, boosting blood circulation in the applied area while providing a refreshing scent."
       },
       "i5": {
-        "name": "Pashanbhed",
-        "desc": "Literally \"Stone Breaker\" — this herb has been used for millennia to fragment and expel kidney and bladder stones while preventing future formation."
+        "name": "Pudina Satva",
+        "desc": "Peppermint crystals provide a rapid cooling effect that numbs acute pain and reduces muscle cramps instantly."
       },
       "i6": {
-        "name": "Palash Pushp",
-        "desc": "The Flame of the Forest flower extract possesses anti-inflammatory and antimicrobial properties, supporting urinary tract health and reducing infection risk."
+        "name": "Kapoor",
+        "desc": "Camphor increases local blood flow, creating a soothing warming sensation that counter-irritates pain and relieves muscle strain."
       },
       "i7": {
-        "name": "Sarjikakshara",
-        "desc": "An alkalizing agent that balances urinary pH, creating an environment hostile to stone formation while enhancing the absorption of herbal actives."
-      },
-      "i8": {
-        "name": "Apamarga",
-        "desc": "A renowned Ayurvedic herb for urinary disorders. It promotes diuresis, clears urinary tract obstructions, and supports overall kidney function."
-      },
-      "i9": {
-        "name": "Shilajit",
-        "desc": "The \"Destroyer of Weakness\" — a mineral-rich resin packed with fulvic acid that revitalises kidney cells, boosts immunity, and accelerates tissue repair."
+        "name": "Mircha",
+        "desc": "Capsicum extract containing capsaicin, which depletes Substance P (the pain transmitter), providing deep, lasting relief from chronic muscle pain."
       }
     }
   },
   "benefits": {
     "subtitle": "Benefits",
-    "title1": "Why Choose",
-    "title2": "Lithera?",
+    "title1": "Why choose",
+    "title2": "Atsebol Active Gel?",
     "grid": {
       "b1": {
-        "title": "Kidney Stone Dissolution",
-        "desc": "Breaks down and expels existing kidney and bladder stones through powerful lithotriptic action, preventing painful surgical intervention."
+        "title": "Instant Pain Relief",
+        "desc": "Relieves acute muscle aches, backaches, neck strain, and joint stiffness within 10-15 minutes of application."
       },
       "b2": {
-        "title": "Urinary Tract Health",
-        "desc": "Soothes urinary tract inflammation, relieves burning micturition, and prevents recurrent UTIs with antimicrobial herbal actives."
+        "title": "Reduces Swelling",
+        "desc": "Anti-inflammatory compounds from Salai Guggul and Devdaru help drain excess fluid, reducing swelling caused by physical exertion."
       },
       "b3": {
-        "title": "Natural Diuretic",
-        "desc": "Promotes healthy urine flow and volume without electrolyte imbalance, flushing toxins and stone debris effectively."
+        "title": "Warms & Relaxes",
+        "desc": "Mircha and Gandhapura generate a gentle therapeutic warmth that relaxes tight knots and relieves deep spasms."
       },
       "b4": {
-        "title": "Anti-Inflammatory",
-        "desc": "Reduces renal and bladder inflammation, alleviating pain and discomfort associated with kidney disorders and urinary infections."
+        "title": "Non-Greasy & Clean",
+        "desc": "Developed with a lightweight, non-greasy gel base that absorbs instantly without staining clothes or leaving a sticky residue."
       },
       "b5": {
-        "title": "pH Balance",
-        "desc": "Sarjikakshara alkalises urine pH, creating an environment that inhibits the formation of new kidney stones and crystalline deposits."
+        "title": "Enhances Mobility",
+        "desc": "Lubricates and relaxes the surrounding joint tissue, increasing range of motion and preventing stiffness during physical activity."
       },
       "b6": {
-        "title": "Renal Cell Repair",
-        "desc": "Shilajit and Punarnava promote nephron regeneration, enhance glomerular filtration rate, and support long-term kidney function."
+        "title": "100% Ayurvedic Formula",
+        "desc": "Free from synthetic painkillers, parabens, and mineral oils, making it safe for daily use without systemic side effects."
       }
     },
     "audience": {
-      "title1": "For those who",
-      "title2": "value their health.",
-      "desc": "Lithera Tablet is formulated for individuals who seek natural, effective kidney care without the harsh side effects of synthetic medications. Whether you're treating existing conditions or investing in prevention, Lithera is your trusted companion.",
+      "title1": "Perfect for",
+      "title2": "an active lifestyle.",
+      "desc": "Atsebol Active Gel is formulated for anyone looking to stay active and pain-free. Whether you are recovering from an intense gym session, managing chronic joint issues, or dealing with everyday desk-job muscle stiffness, Atsebol has you covered.",
       "list": [
-        "Individuals with recurrent kidney stones",
-        "Patients with urinary tract infections",
-        "Those experiencing burning micturition",
-        "People seeking preventive kidney care",
-        "Individuals with renal calculi history"
+        "Athletes and gym-goers recovering from workouts",
+        "Individuals with chronic knee, elbow, or back stiffness",
+        "People experiencing neck strain from long office hours",
+        "Those recovering from minor sprains, strains, or sports injuries",
+        "Seniors looking to maintain joint flexibility and mobility"
       ],
-      "badge": "NATURAL CARE"
+      "badge": "TARGETED RELIEF"
     }
   },
   "faq": {
@@ -173,47 +165,47 @@
     "title2": "Answered.",
     "items": [
       {
-        "q": "What is Lithera Tablet used for?",
-        "a": "Lithera Tablet is an Ayurvedic formulation designed to support kidney and urinary tract health. It is used for dissolving kidney stones (renal calculi), preventing stone recurrence, relieving burning micturition, treating urinary tract infections, and promoting overall renal wellness through its unique blend of 9 potent herbal ingredients."
+        "q": "What is Atsebol Active Gel used for?",
+        "a": "Atsebol Active Gel is a premium herbal formulation designed to relieve joint discomfort, muscle pain, backaches, neck and shoulder stiffness, and sprains. It is suitable for chronic joint pain management as well as acute sports injuries and post-workout muscle recovery."
       },
       {
-        "q": "How should I take Lithera Tablet?",
-        "a": "The recommended dosage is 1-2 tablets twice daily after meals, or as directed by your physician. Swallow with lukewarm water for optimal absorption. For kidney stone treatment, a course of 2-3 months is generally recommended. For preventive care, a 1-month course repeated quarterly is advised."
+        "q": "How should I apply Atsebol Active Gel?",
+        "a": "Squeeze a small amount of gel onto your fingers and apply it to the affected area. Massage gently in circular motions until the gel is completely absorbed. Do not apply to open wounds, broken skin, or near the eyes. Apply 2-3 times daily for optimal results."
       },
       {
-        "q": "Are there any side effects?",
-        "a": "Lithera Tablet is formulated with 100% natural Ayurvedic ingredients and is generally well-tolerated with no known significant side effects when taken at recommended doses. However, individuals with pre-existing medical conditions, pregnant or lactating women, and those on prescription medications should consult their healthcare provider before use."
+        "q": "Will I feel a warming or cooling sensation?",
+        "a": "Yes, Atsebol is designed with a dual-action sensation. Immediately after application, you will feel a cooling sensation (from Pudina Satva) that helps numb the pain. Shortly after, a gentle, soothing warmth (from Kapoor and Capsicum) will develop, promoting blood circulation and muscle relaxation."
       },
       {
-        "q": "How long before I see results?",
-        "a": "The onset of action varies depending on the condition being treated. For urinary tract symptoms like burning micturition, relief may be felt within 1-2 weeks. For kidney stone dissolution, noticeable results typically appear within 4-8 weeks of regular use. Preventive benefits accrue over the course of regular supplementation."
+        "q": "Is Atsebol Active Gel safe to use daily?",
+        "a": "Absolutely. Atsebol is formulated with 100% natural, pharmaceutical-grade Ayurvedic oils and contains no synthetic painkillers, NSAIDs, or steroids. It is safe for daily, long-term use and has no known side effects when applied as directed."
       },
       {
-        "q": "Can Lithera be taken with other medications?",
-        "a": "Lithera Tablet is a natural herbal supplement and is generally compatible with most medications. However, since it contains Sarjikakshara (sodium bicarbonate) which affects urine pH, it is advisable to consult your physician if you are taking prescription medications for kidney disease, blood pressure, or diabetes to ensure there are no interactions."
+        "q": "Does it have a strong, chemical smell?",
+        "a": "No. Unlike traditional pain sprays and creams that have a harsh, synthetic smell, Atsebol Active Gel has a clean, refreshing herbal aroma dominated by eucalyptus (Nilgiri) and peppermint (Pudina) that dissipates naturally after application."
       },
       {
-        "q": "Is Lithera Tablet clinically tested?",
-        "a": "Each individual ingredient in Lithera Tablet has been extensively studied in both traditional Ayurvedic literature and modern pharmacological research. Herbs like Crataeva nurvala, Tribulus terrestris, and Boerhaavia diffusa have published clinical studies validating their lithotriptic, diuretic, and nephroprotective properties."
+        "q": "Can I use Atsebol before working out?",
+        "a": "Yes, applying Atsebol Active Gel to tight muscles or joints before exercise helps warm up the tissues, increase blood flow, and improve range of motion, reducing the risk of strains and injuries."
       }
     ]
   },
   "cta": {
-    "title1": "Your path to",
-    "title2": "kidney wellness",
-    "title3": "begins now.",
-    "desc": "Experience the healing power of Ayurveda with Lithera Tablet. Natural, effective, and time-tested for your kidneys.",
-    "orderNow": "Order Lithera Now",
-    "consult": "Consult a Doctor",
+    "title1": "Unlock your",
+    "title2": "pain-free life",
+    "title3": "today.",
+    "desc": "Experience the dual-action healing power of Atsebol Active Gel. Fast, effective, and completely natural relief for your joints and muscles.",
+    "orderNow": "Order Atsebol Now",
+    "consult": "View Usage Guide",
     "badges": {
       "b1": "100% Ayurvedic",
       "b2": "GMP Certified",
-      "b3": "Lab Tested",
-      "b4": "No Side Effects"
+      "b3": "Fast Absorbing",
+      "b4": "No Sticky Residue"
     }
   },
   "footer": {
-    "desc": "An Ayurvedic formulation combining 9 potent herbs for comprehensive kidney and urinary tract care. Rooted in ancient wisdom, validated by modern science.",
+    "desc": "A natural pain relief gel combining 7 potent Ayurvedic oils for joint and muscle recovery. Designed to keep you moving, rooted in nature.",
     "madeWith": "Made with",
     "inIndia": "in India",
     "categories": {
@@ -224,20 +216,20 @@
     "links": {
       "Ingredients": "Ingredients",
       "Benefits": "Benefits",
-      "How It Works": "How It Works",
+      "How It Works": "Mechanism",
       "FAQ": "FAQ",
       "About Us": "About Us",
       "Research": "Research",
-      "Quality Assurance": "Quality Assurance",
+      "Quality Assurance": "Quality",
       "Certifications": "Certifications",
       "Contact Us": "Contact Us",
-      "Shipping Info": "Shipping Info",
-      "Return Policy": "Return Policy",
+      "Shipping Info": "Shipping",
+      "Return Policy": "Returns",
       "Privacy Policy": "Privacy Policy"
     },
     "disclaimer": "Disclaimer",
-    "disclaimerText": "Lithera Tablet is an Ayurvedic supplement intended for dietary and wellness purposes. These statements have not been evaluated by the FDA. This product is not intended to diagnose, treat, cure, or prevent any disease. Please consult your healthcare provider before starting any new supplement, especially if you have pre-existing medical conditions or are taking prescribed medications.",
-    "copyright": "© {{year}} Lithera Healthcare. All rights reserved.",
+    "disclaimerText": "Atsebol Active Gel is an Ayurvedic product for topical application. It is not intended to diagnose, treat, cure, or prevent any systemic disease. Avoid contact with eyes, mucous membranes, or open wounds. Wash hands thoroughly after application. If severe irritation occurs, discontinue use and consult a physician.",
+    "copyright": "© {{year}} Atsebol Healthcare. All rights reserved.",
     "backToTop": "Back to top"
   }
 }

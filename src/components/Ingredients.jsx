@@ -1,15 +1,13 @@
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import varunChhalImg from '../assets/ingredients/varun_chhal.png';
-import gokhruImg from '../assets/ingredients/gokhru.png';
-import punarnavaImg from '../assets/ingredients/punarnava.png';
-import kulthiImg from '../assets/ingredients/kulthi.png';
-import pashanbhedImg from '../assets/ingredients/pashanbhed.png';
-import palashPushpImg from '../assets/ingredients/palash_pushp.png';
-import sarjikaksharaImg from '../assets/ingredients/sarjikakshara.png';
-import apamargaImg from '../assets/ingredients/apamarga.png';
-import shilajitImg from '../assets/ingredients/shilajit.png';
+import wintergreenImg from '../assets/ingredients/wintergreen.png';
+import devdaruImg from '../assets/ingredients/devdaru.png';
+import guggulImg from '../assets/ingredients/guggul.png';
+import nilgiriImg from '../assets/ingredients/nilgiri.png';
+import pudinaImg from '../assets/ingredients/pudina.png';
+import camphorImg from '../assets/ingredients/camphor.png';
+import capsicumImg from '../assets/ingredients/capsicum.png';
 
 function IngredientCard({ ingredient, index, isInView }) {
   const [isFlipped, setIsFlipped] = useState(false);
@@ -36,17 +34,16 @@ function IngredientCard({ ingredient, index, isInView }) {
           className="absolute inset-0 overflow-hidden group border border-gold/10 hover:border-gold/30 transition-colors duration-500 rounded-[24px]"
           style={{
             backfaceVisibility: 'hidden',
-            background: 'rgba(248, 250, 252, 0.55)',
-            backdropFilter: 'blur(16px)',
+            background: '#ffffff',
           }}
         >
           <img
             src={ingredient.icon}
             alt={ingredient.name}
-            className="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-50 group-hover:scale-110 group-hover:opacity-60 transition-all duration-700 z-0"
+            className="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-70 group-hover:scale-110 group-hover:opacity-85 transition-all duration-700 z-0"
           />
 
-          <div className="absolute inset-0 bg-gradient-to-b from-[#ffffff]/90 via-[#ffffff]/40 to-transparent z-[1] opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#ffffff]/70 via-[#ffffff]/20 to-transparent z-[1] opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
 
           {/* Animated shimmer on hover */}
           <div className="absolute inset-0 z-[2] opacity-0 group-hover:opacity-100 transition-opacity duration-700">
@@ -62,18 +59,18 @@ function IngredientCard({ ingredient, index, isInView }) {
             />
 
             {/* Name */}
-            <h3 className="font-serif text-2xl font-bold text-white mb-2 drop-shadow-md">
+            <h3 className="font-serif text-2xl font-bold text-deep-navy mb-2 drop-shadow-sm">
               {ingredient.name}
             </h3>
 
             {/* Dose */}
-            <p className="text-gold font-bold text-sm tracking-wider uppercase drop-shadow-sm bg-[#ffffff]/50 px-3 py-1 rounded-full backdrop-blur-md border border-gold/20">
+            <p className="text-gold-pale font-bold text-sm tracking-wider uppercase drop-shadow-sm bg-deep-navy/5 px-3 py-1 rounded-full border border-gold/20">
               {ingredient.dose}
             </p>
 
             {/* Expand hint with 3D depth */}
             <motion.div
-              className="mt-auto text-navy/40 text-3xl group-hover:text-gold transition-colors pb-2"
+              className="mt-auto text-deep-navy/40 text-3xl group-hover:text-gold transition-colors pb-2"
               animate={{ y: [0, -4, 0] }}
               transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
             >
@@ -134,75 +131,59 @@ export default function Ingredients() {
   const ingredients = [
     {
       name: t('ingredients.items.i1.name'),
-      latin: 'Crataeva nurvala',
-      dose: '120 mg',
-      icon: varunChhalImg,
-      color: '#2d8a5e',
+      latin: 'Gaultheria procumbens',
+      dose: '80 mg',
+      icon: wintergreenImg,
+      color: '#06b6d4',
       description: t('ingredients.items.i1.desc'),
     },
     {
       name: t('ingredients.items.i2.name'),
-      latin: 'Tribulus terrestris',
-      dose: '100 mg',
-      icon: gokhruImg,
-      color: '#3ba876',
+      latin: 'Cedrus deodara',
+      dose: '40 mg',
+      icon: devdaruImg,
+      color: '#10b981',
       description: t('ingredients.items.i2.desc'),
     },
     {
       name: t('ingredients.items.i3.name'),
-      latin: 'Boerhaavia diffusa',
-      dose: '75 mg',
-      icon: punarnavaImg,
-      color: '#27ae60',
+      latin: 'Boswellia serrata',
+      dose: '5 mg',
+      icon: guggulImg,
+      color: '#eab308',
       description: t('ingredients.items.i3.desc'),
     },
     {
       name: t('ingredients.items.i4.name'),
-      latin: 'Dolichos biflorus',
-      dose: '55 mg',
-      icon: kulthiImg,
-      color: '#8B7355',
+      latin: 'Eucalyptus globules',
+      dose: '10 mg',
+      icon: nilgiriImg,
+      color: '#0ea5e9',
       description: t('ingredients.items.i4.desc'),
     },
     {
       name: t('ingredients.items.i5.name'),
-      latin: 'Saxifraga ligulata',
-      dose: '50 mg',
-      icon: pashanbhedImg,
-      color: '#708090',
+      latin: 'Mentha piperita',
+      dose: '20 mg',
+      icon: pudinaImg,
+      color: '#22c55e',
       description: t('ingredients.items.i5.desc'),
     },
     {
       name: t('ingredients.items.i6.name'),
-      latin: 'Butea frondosa',
-      dose: '45 mg',
-      icon: palashPushpImg,
-      color: '#e74c3c',
+      latin: 'Cinnamomum camphora',
+      dose: '40 mg',
+      icon: camphorImg,
+      color: '#a855f7',
       description: t('ingredients.items.i6.desc'),
     },
     {
       name: t('ingredients.items.i7.name'),
-      latin: 'Sodium bicarbonate',
-      dose: '40 mg',
-      icon: sarjikaksharaImg,
-      color: '#c9982e',
+      latin: 'Capsicum annuum',
+      dose: '1 mg',
+      icon: capsicumImg,
+      color: '#ef4444',
       description: t('ingredients.items.i7.desc'),
-    },
-    {
-      name: t('ingredients.items.i8.name'),
-      latin: 'Achyranthes aspera',
-      dose: '30 mg',
-      icon: apamargaImg,
-      color: '#8fbc8f',
-      description: t('ingredients.items.i8.desc'),
-    },
-    {
-      name: t('ingredients.items.i9.name'),
-      latin: 'Asphaltum punjabianum',
-      dose: '10 mg',
-      icon: shilajitImg,
-      color: '#4a3728',
-      description: t('ingredients.items.i9.desc'),
     },
   ];
 

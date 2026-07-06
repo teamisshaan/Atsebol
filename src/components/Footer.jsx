@@ -51,13 +51,13 @@ export default function Footer() {
               <div
                 className="w-10 h-10 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center"
                 style={{
-                  boxShadow: '0 0 20px rgba(249,115,22,0.2), 0 4px 12px rgba(249,115,22,0.15)',
+                  boxShadow: '0 0 20px rgba(0, 245, 212, 0.2), 0 4px 12px rgba(0, 245, 212, 0.15)',
                 }}
               >
-                <span className="text-midnight font-bold text-lg font-serif">L</span>
+                <span className="text-midnight font-bold text-lg font-serif">A</span>
               </div>
               <span className="text-xl font-serif font-bold tracking-wider text-white">
-                LITHERA
+                ATSEBOL
               </span>
             </motion.div>
 
@@ -125,7 +125,7 @@ export default function Footer() {
             <span>{t('footer.backToTop')}</span>
             <motion.svg
               width="14" height="14" viewBox="0 0 14 14" fill="none"
-              className="group-hover:drop-shadow-[0_0_4px_rgba(249,115,22,0.4)]"
+              className="group-hover:drop-shadow-[0_0_4px_rgba(0,245,212,0.4)]"
             >
               <path d="M7 12V2M3 6L7 2L11 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </motion.svg>

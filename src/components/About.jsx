@@ -48,10 +48,32 @@ function TiltCard3D({ children, className = '' }) {
   );
 }
 
+const jointsData = {
+  en: [
+    { id: 'knee', name: 'Knee Joint', x: '58%', y: '65%', desc: 'Wintergreen oil (methyl salicylate) and Salai Guggul reduce swelling, improve lubrication, and soothe friction pain during running, walking, or cycling.' },
+    { id: 'back', name: 'Lower Back', x: '50%', y: '44%', desc: 'Mircha (capsicum) and Kapoor deliver soothing heat deep into lower back muscles, releasing tight knots and relieving chronic dull aches.' },
+    { id: 'shoulder', name: 'Shoulder & Neck', x: '43%', y: '22%', desc: 'Eucalyptus (Nilgiri) and Peppermint relax stiff shoulder muscles and neck strain caused by long office hours or athletic exhaustion.' },
+    { id: 'elbow', name: 'Elbow & Wrist', x: '26%', y: '30%', desc: 'Devdaru oil alleviates stiffness and inflammation in tendons and ligaments, restoring full joint flexibility for golf or tennis elbow.' },
+    { id: 'ankle', name: 'Ankle & Foot', x: '60%', y: '82%', desc: 'Gandhapura and Kapoor soothe sprains and strain in ligaments, relieving foot arches and ankles after intensive workouts.' }
+  ],
+  ru: [
+    { id: 'knee', name: 'Коленный сустав', x: '58%', y: '65%', desc: 'Масло гандхапуры (метилсалицилат) и босвеллия снимают отек, улучшают смазку сустава и устраняют боль от трения при ходьбе и беге.' },
+    { id: 'back', name: 'Поясница и спина', x: '50%', y: '44%', desc: 'Мирча (стручковый перец) и камфора обеспечивают глубокий прогрев мышц поясницы, расслабляя мышечные спазмы и купируя ноющую боль.' },
+    { id: 'shoulder', name: 'Шея и плечи', x: '43%', y: '22%', desc: 'Эвкалипт (нилгири) и перечная мята быстро снимают зажатость мышц шейно-плечевой зоны от сидячей работы или силовых тренировок.' },
+    { id: 'elbow', name: 'Локти и запястья', x: '26%', y: '30%', desc: 'Масло девдару устраняет скованность и воспаление в связках и сухожилиях, возвращая гибкость суставам при теннисном или гольф-локте.' },
+    { id: 'ankle', name: 'Голеностоп', x: '60%', y: '82%', desc: 'Гандхапура и камфора помогают при растяжениях связок голеностопа, быстро успокаивая ногу после интенсивных физических нагрузок.' }
+  ]
+};
+
 export default function About() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
+  const [selectedJointId, setSelectedJointId] = useState('knee');
+
+  const currentLang = i18n.language?.startsWith('ru') ? 'ru' : 'en';
+  const joints = jointsData[currentLang];
+  const activeJoint = joints.find(j => j.id === selectedJointId) || joints[0];
 
   const features = [
     {
@@ -140,6 +162,91 @@ export default function About() {
           >
             {t('about.description')}
           </motion.p>
+        </div>
+
+        {/* Interactive Joint Selector */}
+        <div className="mb-24 grid lg:grid-cols-2 gap-12 items-stretch">
+          {/* Left Column - SVG Wireframe */}
+          <div className="relative glass-card bg-midnight/40 p-10 flex items-center justify-center overflow-hidden border border-emerald/10 shadow-[0_0_50px_rgba(0,245,212,0.05)] rounded-[24px]">
+            {/* Ambient Background glows */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-emerald/5 via-transparent to-gold/5 pointer-events-none" />
+            
+            {/* SVG Wireframe */}
+            <div className="relative w-full max-w-[240px] select-none">
+              <svg viewBox="0 0 200 400" className="w-full h-auto text-emerald/30 stroke-current fill-none" strokeWidth="1.5">
+                {/* Head */}
+                <circle cx="100" cy="40" r="14" />
+                {/* Spine */}
+                <path d="M100 54 L100 170" strokeWidth="2" />
+                {/* Chest/Ribs */}
+                <path d="M85 85 Q100 78 115 85 M80 105 Q100 98 120 105 M80 125 Q100 118 120 125 M85 145 Q100 138 115 145" opacity="0.5" />
+                {/* Pelvis */}
+                <path d="M85 170 L115 170 L100 195 Z" opacity="0.6" fill="currentColor" fillOpacity="0.1" />
+                {/* Left Arm */}
+                <path d="M82 75 L52 110 L32 140" strokeLinecap="round" />
+                {/* Right Arm */}
+                <path d="M118 75 L148 105 L162 135" strokeLinecap="round" />
+                {/* Left Leg */}
+                <path d="M92 190 L85 260 L78 335 L68 345" strokeLinecap="round" />
+                {/* Right Leg */}
+                <path d="M108 190 L115 255 L120 325 L130 338" strokeLinecap="round" />
+              </svg>
+
+              {/* Pulsing hotspots */}
+              {joints.map((joint) => {
+                const isSelected = selectedJointId === joint.id;
+                return (
+                  <button
+                    key={joint.id}
+                    onClick={() => setSelectedJointId(joint.id)}
+                    className="absolute w-8 h-8 -translate-x-1/2 -translate-y-1/2 focus:outline-none cursor-pointer group"
+                    style={{ left: joint.x, top: joint.y }}
+                  >
+                    <span className={`absolute inset-0 rounded-full bg-emerald transition-all duration-300 ${isSelected ? 'scale-150 opacity-30 animate-ping' : 'scale-100 opacity-10 group-hover:scale-125'}`} />
+                    <span className={`absolute top-2 left-2 w-4 h-4 rounded-full border-2 border-midnight transition-all duration-300 ${isSelected ? 'bg-gold scale-125' : 'bg-emerald group-hover:bg-gold'}`} />
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Right Column - Target Joint Relief Card */}
+          <div className="flex flex-col justify-center">
+            <motion.div
+              key={selectedJointId}
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.5 }}
+              className="glass-card-3d p-8 lg:p-12 border border-emerald/15 shadow-[0_15px_40px_rgba(0,245,212,0.06)] bg-midnight/60 backdrop-blur-xl h-full flex flex-col justify-between"
+            >
+              {/* Corner Glowing accents */}
+              <div className="absolute -top-10 -right-10 w-24 h-24 bg-emerald/10 rounded-full blur-2xl" />
+              <div className="absolute -bottom-10 -left-10 w-24 h-24 bg-gold/5 rounded-full blur-2xl" />
+
+              <div>
+                <span className="text-gold text-xs tracking-[0.25em] uppercase font-bold mb-3 block">
+                  {currentLang === 'ru' ? 'Направленное Облегчение' : 'Targeted Joint Relief'}
+                </span>
+                <h3 className="font-serif text-3xl font-bold text-white mb-6">
+                  {activeJoint.name}
+                </h3>
+                <p className="text-gray-light text-base leading-relaxed mb-8">
+                  {activeJoint.desc}
+                </p>
+              </div>
+
+              {/* Action Hint */}
+              <div className="flex items-center gap-3 border-t border-white/5 pt-6 text-gray text-xs tracking-wider">
+                <svg viewBox="0 0 24 24" className="w-5 h-5 text-emerald animate-pulse fill-none stroke-current" strokeWidth="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 8v4l3 3" />
+                </svg>
+                <span>
+                  {currentLang === 'ru' ? 'Выберите другую точку на макете слева' : 'Click other hotspots on the diagram to explore'}
+                </span>
+              </div>
+            </motion.div>
+          </div>
         </div>
 
         {/* 3D Features Grid */}
