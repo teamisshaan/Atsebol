@@ -1,79 +1,36 @@
-import { useRef, useCallback } from 'react';
-import { motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import floatingLeavesImg from '../assets/floating_leaves.png';
 
 function Benefit3DCard({ benefit, index, isInView }) {
-  const cardRef = useRef(null);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -10]), { stiffness: 200, damping: 25 });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 10]), { stiffness: 200, damping: 25 });
-  const glowX = useSpring(useTransform(mouseX, [-0.5, 0.5], [0, 100]), { stiffness: 200, damping: 25 });
-  const glowY = useSpring(useTransform(mouseY, [-0.5, 0.5], [0, 100]), { stiffness: 200, damping: 25 });
-
-  const handleMouseMove = useCallback((e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  }, [mouseX, mouseY]);
-
-  const handleMouseLeave = useCallback(() => {
-    mouseX.set(0);
-    mouseY.set(0);
-  }, [mouseX, mouseY]);
-
   return (
     <motion.div
-      initial={{ opacity: 0, y: 50, rotateX: -8 }}
-      animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
-      transition={{ duration: 0.7, delay: 0.2 + index * 0.1, ease: [0.23, 1, 0.32, 1] }}
-      style={{ perspective: '1000px' }}
+      initial={{ opacity: 0, y: 50 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: 0.2 + index * 0.08, ease: [0.23, 1, 0.32, 1] }}
     >
       <motion.div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        whileHover={{ y: -8, transition: { duration: 0.3 } }}
+        whileHover={{ y: -8, transition: { duration: 0.25 } }}
         className="glass-card p-10 lg:p-12 group relative overflow-hidden cursor-default h-full"
       >
-        {/* Dynamic mouse-following light */}
-        <motion.div
-          className="absolute inset-0 pointer-events-none rounded-[20px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          style={{
-            background: useTransform(
-              [glowX, glowY],
-              ([x, y]) => `radial-gradient(circle at ${x}% ${y}%, rgba(249,115,22,0.1) 0%, transparent 60%)`
-            ),
-          }}
-        />
-
         {/* Gradient background on hover */}
         <div className={`absolute inset-0 bg-gradient-to-br ${benefit.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`} />
 
-        <div className="relative z-10" style={{ transformStyle: 'preserve-3d' }}>
+        <div className="relative z-10">
           <motion.div
             className="text-gold mb-8"
-            whileHover={{ scale: 1.15, rotate: -5 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 15 }}
-            style={{ transform: 'translateZ(30px)' }}
+            whileHover={{ scale: 1.12 }}
+            transition={{ type: 'spring', stiffness: 300, damping: 18 }}
           >
             {benefit.icon}
           </motion.div>
 
-          <h3
-            className="font-serif text-xl font-bold text-white mb-4 group-hover:text-gold-light transition-colors duration-300"
-            style={{ transform: 'translateZ(20px)' }}
-          >
+          <h3 className="font-serif text-xl font-bold text-white mb-4 group-hover:text-gold-light transition-colors duration-300">
             {benefit.title}
           </h3>
 
-          <p
-            className="text-gray text-sm leading-relaxed"
-            style={{ transform: 'translateZ(10px)' }}
-          >
+          <p className="text-gray text-sm leading-relaxed">
             {benefit.description}
           </p>
         </div>
@@ -280,33 +237,27 @@ export default function Benefits() {
             style={{ perspective: '1000px' }}
           >
             <div className="aspect-square max-w-md mx-auto relative">
-              {/* Concentric rings with 3D depth */}
-              {[0, 1, 2, 3].map((ring) => (
-                <motion.div
+              {/* Concentric rings - CSS animated for performance */}
+              {[0, 1].map((ring) => (
+                <div
                   key={ring}
-                  animate={{ rotate: ring % 2 === 0 ? 360 : -360 }}
-                  transition={{ duration: 20 + ring * 10, repeat: Infinity, ease: 'linear' }}
-                  className="absolute inset-0 rounded-full border border-gold/5"
+                  className="absolute inset-0 rounded-full border border-gold/8"
                   style={{
-                    margin: `${ring * 30}px`,
-                    transform: `translateZ(${ring * -10}px)`,
-                    transformStyle: 'preserve-3d',
+                    margin: `${ring * 50}px`,
+                    willChange: 'transform',
+                    animation: `${ring % 2 === 0 ? 'spin' : 'spin-reverse'} ${25 + ring * 10}s linear infinite`,
                   }}
                 >
-                  {ring < 3 && (
-                    <motion.div
-                      className="absolute w-2 h-2 rounded-full bg-gold/30"
-                      animate={{ opacity: [0.2, 0.6, 0.2] }}
-                      transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: ring }}
-                      style={{
-                        top: ring % 2 === 0 ? '0' : '50%',
-                        left: ring % 2 === 0 ? '50%' : '0',
-                        transform: 'translate(-50%, -50%)',
-                        boxShadow: '0 0 8px rgba(249,115,22,0.3)',
-                      }}
-                    />
-                  )}
-                </motion.div>
+                  <div
+                    className="absolute w-2 h-2 rounded-full bg-gold/40"
+                    style={{
+                      top: ring % 2 === 0 ? '0' : '50%',
+                      left: ring % 2 === 0 ? '50%' : '0',
+                      transform: 'translate(-50%, -50%)',
+                      boxShadow: '0 0 8px rgba(249,115,22,0.3)',
+                    }}
+                  />
+                </div>
               ))}
 
               {/* Center content */}

@@ -3,9 +3,6 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Science from './components/Science';
 import Ingredients from './components/Ingredients';
-import Benefits from './components/Benefits';
-import FAQ from './components/FAQ';
-import CTA from './components/CTA';
 import Footer from './components/Footer';
 
 function App() {
@@ -17,9 +14,6 @@ function App() {
         <About />
         <Science />
         <Ingredients />
-        <Benefits />
-        <FAQ />
-        <CTA />
       </main>
       <Footer />
     </div>

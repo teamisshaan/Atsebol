@@ -1,52 +1,6 @@
-import { useRef, useState, useCallback } from 'react';
-import { motion, useInView, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { useRef, useState } from 'react';
+import { motion, useInView } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-
-function TiltCard3D({ children, className = '' }) {
-  const cardRef = useRef(null);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), { stiffness: 200, damping: 25 });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-8, 8]), { stiffness: 200, damping: 25 });
-  const glowX = useSpring(useTransform(mouseX, [-0.5, 0.5], [0, 100]), { stiffness: 200, damping: 25 });
-  const glowY = useSpring(useTransform(mouseY, [-0.5, 0.5], [0, 100]), { stiffness: 200, damping: 25 });
-
-  const handleMouseMove = useCallback((e) => {
-    if (!cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  }, [mouseX, mouseY]);
-
-  const handleMouseLeave = useCallback(() => {
-    mouseX.set(0);
-    mouseY.set(0);
-  }, [mouseX, mouseY]);
-
-  return (
-    <div style={{ perspective: '1000px' }}>
-      <motion.div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        className={className}
-      >
-        {/* Dynamic light glow following mouse */}
-        <motion.div
-          className="absolute inset-0 pointer-events-none rounded-[20px] opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-          style={{
-            background: useTransform(
-              [glowX, glowY],
-              ([x, y]) => `radial-gradient(circle at ${x}% ${y}%, rgba(249,115,22,0.08) 0%, transparent 60%)`
-            ),
-          }}
-        />
-        {children}
-      </motion.div>
-    </div>
-  );
-}
 
 const jointsData = {
   en: [
@@ -78,10 +32,8 @@ export default function About() {
   const features = [
     {
       icon: (
-        <svg viewBox="0 0 40 40" className="w-10 h-10" fill="none">
-          <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-          <path d="M15 20 Q20 10 25 20 Q20 15 15 20Z" fill="currentColor" opacity="0.6" />
-          <path d="M20 12 L20 28 M14 20 L26 20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
         </svg>
       ),
       title: t('about.features.f1.title'),
@@ -89,9 +41,8 @@ export default function About() {
     },
     {
       icon: (
-        <svg viewBox="0 0 40 40" className="w-10 h-10" fill="none">
-          <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-          <path d="M12 28 L16 18 L20 24 L24 14 L28 22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z" />
         </svg>
       ),
       title: t('about.features.f2.title'),
@@ -99,9 +50,8 @@ export default function About() {
     },
     {
       icon: (
-        <svg viewBox="0 0 40 40" className="w-10 h-10" fill="none">
-          <circle cx="20" cy="20" r="18" stroke="currentColor" strokeWidth="1" opacity="0.3" />
-          <path d="M20 12 C20 12 12 18 12 24 C12 28 16 30 20 28 C24 30 28 28 28 24 C28 18 20 12 20 12Z" fill="currentColor" opacity="0.2" stroke="currentColor" strokeWidth="1" />
+        <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
         </svg>
       ),
       title: t('about.features.f3.title'),
@@ -110,217 +60,143 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="relative py-40 lg:py-48 overflow-hidden" ref={ref}>
-      {/* Background decorations */}
+    <section id="about" className="relative py-20 md:py-32 lg:py-40 overflow-hidden" ref={ref}>
+      {/* Background divider */}
       <div className="absolute top-0 left-0 right-0 section-divider" />
-      <div className="absolute top-1/3 right-0 w-72 h-72 bg-gold/3 rounded-full blur-[120px]" />
-      <motion.div
-        animate={{ y: [0, -30, 0], x: [0, 20, 0] }}
-        transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/4 left-10 w-48 h-48 bg-emerald/3 rounded-full blur-[100px]"
-      />
+      <div className="absolute bottom-1/4 right-0 w-80 h-80 bg-gold/3 rounded-full blur-[140px]" />
+      <div className="absolute top-1/4 left-0 w-64 h-64 bg-emerald/3 rounded-full blur-[100px]" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center mb-24 lg:mb-28">
+        
+        {/* Modern Center Header */}
+        <div className="text-center mb-16 md:mb-24">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
             className="flex items-center justify-center gap-3 mb-6"
           >
-            <motion.div
-              initial={{ width: 0 }}
-              animate={isInView ? { width: 32 } : {}}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="h-[1px] bg-gold/50"
-            />
-            <span className="text-gold text-xs tracking-[0.3em] uppercase">{t('about.subtitle')}</span>
-            <motion.div
-              initial={{ width: 0 }}
-              animate={isInView ? { width: 32 } : {}}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="h-[1px] bg-gold/50"
-            />
+            <div className="h-[1px] w-8 bg-gold/40" />
+            <span className="text-gold text-xs tracking-[0.25em] uppercase font-bold">{t('about.subtitle')}</span>
+            <div className="h-[1px] w-8 bg-gold/40" />
           </motion.div>
 
           <motion.h2
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 25 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold mb-8"
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 md:mb-8"
           >
             <span className="text-white">{t('about.title1')}</span>
-            <span className="italic gold-text animate-neon-breathe">{t('about.title2')}</span>
+            <span className="copper-text italic font-serif font-normal">{t('about.title2')}</span>
           </motion.h2>
 
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-gray-light text-lg max-w-2xl mx-auto leading-relaxed"
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-gray text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
           >
             {t('about.description')}
           </motion.p>
         </div>
 
-        {/* Interactive Joint Selector */}
-        <div className="mb-24 grid lg:grid-cols-2 gap-12 items-stretch">
-          {/* Left Column - SVG Wireframe */}
-          <div className="relative glass-card bg-midnight/40 p-10 flex items-center justify-center overflow-hidden border border-emerald/10 shadow-[0_0_50px_rgba(0,245,212,0.05)] rounded-[24px]">
-            {/* Ambient Background glows */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-emerald/5 via-transparent to-gold/5 pointer-events-none" />
+        {/* Interactive Model Display */}
+        <div className="mb-20 md:mb-24 grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          
+          {/* Left Block - Silhouette Visualizer */}
+          <div className="lg:col-span-5 premium-card bg-deep-navy/35 p-6 sm:p-8 flex items-center justify-center overflow-hidden border border-gold/10 rounded-[32px] min-h-[380px] sm:min-h-[420px]">
+            <div className="absolute inset-0 bg-gradient-to-tr from-gold/5 via-transparent to-emerald/5 pointer-events-none" />
             
-            {/* SVG Wireframe */}
-            <div className="relative w-full max-w-[240px] select-none">
-              <svg viewBox="0 0 200 400" className="w-full h-auto text-emerald/30 stroke-current fill-none" strokeWidth="1.5">
-                {/* Head */}
-                <circle cx="100" cy="40" r="14" />
-                {/* Spine */}
-                <path d="M100 54 L100 170" strokeWidth="2" />
-                {/* Chest/Ribs */}
-                <path d="M85 85 Q100 78 115 85 M80 105 Q100 98 120 105 M80 125 Q100 118 120 125 M85 145 Q100 138 115 145" opacity="0.5" />
-                {/* Pelvis */}
-                <path d="M85 170 L115 170 L100 195 Z" opacity="0.6" fill="currentColor" fillOpacity="0.1" />
-                {/* Left Arm */}
-                <path d="M82 75 L52 110 L32 140" strokeLinecap="round" />
-                {/* Right Arm */}
-                <path d="M118 75 L148 105 L162 135" strokeLinecap="round" />
-                {/* Left Leg */}
-                <path d="M92 190 L85 260 L78 335 L68 345" strokeLinecap="round" />
-                {/* Right Leg */}
-                <path d="M108 190 L115 255 L120 325 L130 338" strokeLinecap="round" />
+            <div className="relative w-full max-w-[180px] sm:max-w-[200px] select-none">
+              <svg viewBox="0 0 200 400" className="w-full h-auto text-gold/20 stroke-current fill-none" strokeWidth="2">
+                <circle cx="100" cy="42" r="12" />
+                <path d="M100 54 L100 175" />
+                <path d="M100 78 L55 105 L35 140" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M100 78 L145 105 L165 140" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M100 175 L85 250 L75 330 M75 330 L65 340" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M100 175 L115 250 L125 330 M125 330 L135 340" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
 
-              {/* Pulsing hotspots */}
               {joints.map((joint) => {
                 const isSelected = selectedJointId === joint.id;
                 return (
                   <button
                     key={joint.id}
                     onClick={() => setSelectedJointId(joint.id)}
-                    className="absolute w-8 h-8 -translate-x-1/2 -translate-y-1/2 focus:outline-none cursor-pointer group"
+                    className="absolute w-7 h-7 -translate-x-1/2 -translate-y-1/2 focus:outline-none cursor-pointer group"
                     style={{ left: joint.x, top: joint.y }}
                   >
-                    <span className={`absolute inset-0 rounded-full bg-emerald transition-all duration-300 ${isSelected ? 'scale-150 opacity-30 animate-ping' : 'scale-100 opacity-10 group-hover:scale-125'}`} />
-                    <span className={`absolute top-2 left-2 w-4 h-4 rounded-full border-2 border-midnight transition-all duration-300 ${isSelected ? 'bg-gold scale-125' : 'bg-emerald group-hover:bg-gold'}`} />
+                    <span className={`absolute inset-0 rounded-full bg-gold transition-all duration-300 ${isSelected ? 'scale-150 opacity-20' : 'scale-100 opacity-5 group-hover:scale-125'}`} />
+                    <span className={`absolute top-1.5 left-1.5 w-4 h-4 rounded-full border-2 border-midnight transition-all duration-300 ${isSelected ? 'bg-gold scale-110' : 'bg-gold/40 group-hover:bg-gold'}`} />
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Right Column - Target Joint Relief Card */}
-          <div className="flex flex-col justify-center">
-            <motion.div
-              key={selectedJointId}
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5 }}
-              className="glass-card-3d p-8 lg:p-12 border border-emerald/15 shadow-[0_15px_40px_rgba(0,245,212,0.06)] bg-midnight/60 backdrop-blur-xl h-full flex flex-col justify-between"
-            >
-              {/* Corner Glowing accents */}
-              <div className="absolute -top-10 -right-10 w-24 h-24 bg-emerald/10 rounded-full blur-2xl" />
-              <div className="absolute -bottom-10 -left-10 w-24 h-24 bg-gold/5 rounded-full blur-2xl" />
-
+          {/* Right Block - Clean Panel (No backdrop-blur to avoid scroll lag) */}
+          <div className="lg:col-span-7">
+            <div className="premium-card p-6 sm:p-10 lg:p-12 border border-gold/10 rounded-[32px] bg-deep-navy relative overflow-hidden flex flex-col justify-between min-h-[320px] sm:min-h-[380px]">
               <div>
-                <span className="text-gold text-xs tracking-[0.25em] uppercase font-bold mb-3 block">
-                  {currentLang === 'ru' ? 'Направленное Облегчение' : 'Targeted Joint Relief'}
+                <span className="text-gold text-xs tracking-[0.25em] uppercase font-bold mb-4 block">
+                  {currentLang === 'ru' ? 'Направленное Облегчение' : 'Targeted Relief Area'}
                 </span>
-                <h3 className="font-serif text-3xl font-bold text-white mb-6">
+                <h3 className="font-serif text-3xl font-extrabold text-white mb-6">
                   {activeJoint.name}
                 </h3>
-                <p className="text-gray-light text-base leading-relaxed mb-8">
+                <p className="text-gray text-base sm:text-lg leading-relaxed mb-8">
                   {activeJoint.desc}
                 </p>
               </div>
 
-              {/* Action Hint */}
               <div className="flex items-center gap-3 border-t border-white/5 pt-6 text-gray text-xs tracking-wider">
-                <svg viewBox="0 0 24 24" className="w-5 h-5 text-emerald animate-pulse fill-none stroke-current" strokeWidth="2">
-                  <circle cx="12" cy="12" r="10" />
-                  <path d="M12 8v4l3 3" />
+                <svg viewBox="0 0 24 24" className="w-5 h-5 text-gold/60 fill-none stroke-current" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-1.39zM8.678 16.276a9 9 0 11.258.261l-.258-.261z" />
                 </svg>
                 <span>
-                  {currentLang === 'ru' ? 'Выберите другую точку на макете слева' : 'Click other hotspots on the diagram to explore'}
+                  {currentLang === 'ru' ? 'Выберите другую точку на макете слева' : 'Select a joint hotspot to inspect the herbal mechanism'}
                 </span>
               </div>
-            </motion.div>
+            </div>
           </div>
+
         </div>
 
-        {/* 3D Features Grid */}
-        <div className="grid md:grid-cols-3 gap-8 lg:gap-10">
-          {features.map((feature, i) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 50, rotateX: -10 }}
-              animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.3 + i * 0.2 }}
-            >
-              <TiltCard3D className="glass-card glass-card-hover p-10 lg:p-12 text-center group cursor-default h-full">
-                <motion.div
-                  whileHover={{ scale: 1.15, rotate: 5, y: -5 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 15 }}
-                  className="text-gold mb-8 flex justify-center"
-                  style={{ transform: 'translateZ(30px)' }}
-                >
-                  {feature.icon}
-                </motion.div>
-                <h3
-                  className="font-serif text-xl font-semibold text-white mb-5 group-hover:text-gold-light transition-colors duration-300"
-                  style={{ transform: 'translateZ(20px)' }}
-                >
-                  {feature.title}
-                </h3>
-                <p
-                  className="text-gray text-sm leading-relaxed"
-                  style={{ transform: 'translateZ(10px)' }}
-                >
-                  {feature.desc}
-                </p>
-
-                {/* Bottom glow line */}
-                <motion.div
-                  className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gradient-to-r from-transparent via-gold/50 to-transparent group-hover:w-3/4 transition-all duration-700"
-                />
-              </TiltCard3D>
-            </motion.div>
+        {/* Feature Highlights Grid */}
+        <div className="grid md:grid-cols-3 gap-8">
+          {features.map((feature) => (
+            <div key={feature.title} className="premium-card premium-card-hover p-8 lg:p-10 border border-gold/10 rounded-3xl">
+              <div className="text-gold mb-6 inline-flex p-3 rounded-xl bg-navy/60 border border-gold/10">
+                {feature.icon}
+              </div>
+              <h3 className="font-serif text-xl font-bold text-white mb-4">
+                {feature.title}
+              </h3>
+              <p className="text-gray text-sm leading-relaxed">
+                {feature.desc}
+              </p>
+            </div>
           ))}
         </div>
 
-        {/* Stats Bar with 3D depth */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, delay: 0.8 }}
-          className="mt-24 lg:mt-28 glass-card-3d p-10 lg:p-12 grid grid-cols-2 md:grid-cols-4 gap-10"
-          style={{ perspective: '800px' }}
-        >
+        {/* Stats Dashboard */}
+        <div className="mt-20 border-t border-b border-navy/40 py-10 grid grid-cols-2 md:grid-cols-4 gap-8">
           {[
             { value: t('about.stats.s1.value'), label: t('about.stats.s1.label') },
             { value: t('about.stats.s2.value'), label: t('about.stats.s2.label') },
             { value: t('about.stats.s3.value'), label: t('about.stats.s3.label') },
             { value: t('about.stats.s4.value'), label: t('about.stats.s4.label') },
-          ].map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              className="text-center"
-              whileHover={{ scale: 1.05, y: -4 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-            >
-              <motion.div
-                initial={{ scale: 0, rotateY: -90 }}
-                animate={isInView ? { scale: 1, rotateY: 0 } : {}}
-                transition={{ delay: 1 + i * 0.15, type: 'spring', stiffness: 200 }}
-                className="text-3xl lg:text-5xl font-serif font-bold gold-text mb-3"
-              >
+          ].map((stat) => (
+            <div key={stat.label} className="text-center">
+              <div className="text-3xl lg:text-4xl font-serif font-black copper-text mb-2">
                 {stat.value}
-              </motion.div>
+              </div>
               <p className="text-gray text-xs tracking-wider uppercase">{stat.label}</p>
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
+
       </div>
     </section>
   );
