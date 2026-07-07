@@ -97,8 +97,10 @@ export default function DualActionWidget() {
                   : 'bg-gradient-to-r from-gold to-gold-light shadow-[0_0_15px_rgba(250,204,21,0.4)]'
               }`}
               style={{
-                width: 'calc(50% - 6px)',
-                transform: phase === 'cooling' ? 'translateX(0%)' : 'translateX(100%)'
+                width: 'calc(50% - 6px)'
+              }}
+              animate={{
+                x: phase === 'cooling' ? '0%' : '100%'
               }}
             />
           </div>
