@@ -15,7 +15,7 @@ export default function CTA() {
     >
       {/* Redesigned Forest Sunset Ambient Background */}
       <div className="absolute inset-0 bg-gradient-to-b from-midnight via-deep-navy to-midnight" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-gold/10 to-emerald/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-blue-primary/10 to-cyan-glow/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute top-0 left-0 right-0 section-divider" />
 
       {/* Content */}
@@ -52,7 +52,7 @@ export default function CTA() {
         >
           <a
             href="#"
-            className="px-10 py-5 bg-gold hover:bg-gold-light text-white font-bold text-sm tracking-wider uppercase rounded-2xl shadow-xl shadow-gold/10 hover:shadow-gold-light/20 active:scale-[0.98] transition-all duration-200"
+            className="px-10 py-5 bg-gradient-to-r from-blue-primary to-blue-primary/80 hover:from-blue-primary hover:to-cyan-glow border border-cyan-glow/20 text-white font-bold text-sm tracking-wider uppercase rounded-2xl shadow-xl shadow-blue-primary/20 hover:shadow-cyan-glow/20 active:scale-[0.98] transition-all duration-300"
           >
             {t('cta.orderNow')}
           </a>

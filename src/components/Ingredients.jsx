@@ -77,7 +77,7 @@ export default function Ingredients() {
     <section id="ingredients" className="relative py-32 lg:py-40 overflow-hidden" ref={ref}>
       {/* Background divider */}
       <div className="absolute top-0 left-0 right-0 section-divider" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gold/3 rounded-full blur-[160px]" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-blue-primary/4 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         
@@ -89,11 +89,11 @@ export default function Ingredients() {
             transition={{ duration: 0.5 }}
             className="flex items-center justify-center gap-3 mb-6"
           >
-            <div className="h-[1px] w-8 bg-gold/40" />
-            <span className="text-gold text-xs tracking-[0.25em] uppercase font-bold">
+            <div className="h-[1px] w-8 bg-blue-primary/40" />
+            <span className="text-cyan-glow text-xs tracking-[0.25em] uppercase font-bold">
               {t('ingredients.subtitle')}
             </span>
-            <div className="h-[1px] w-8 bg-gold/40" />
+            <div className="h-[1px] w-8 bg-blue-primary/40" />
           </motion.div>
 
           <motion.h2
@@ -125,12 +125,12 @@ export default function Ingredients() {
               initial={{ opacity: 0, y: 35 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1 + index * 0.08 }}
-              className="premium-card premium-card-hover border border-gold/10 rounded-[32px] p-8 flex flex-col justify-between min-h-[380px]"
+              className="premium-card premium-card-hover border border-blue-primary/15 rounded-[32px] p-8 flex flex-col justify-between min-h-[380px]"
             >
               <div>
                 {/* Visual Header with botanical icon mask */}
                 <div className="flex items-start justify-between mb-8">
-                  <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-midnight border border-gold/20 flex items-center justify-center p-1.5">
+                  <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-midnight border border-blue-primary/20 flex items-center justify-center p-1.5">
                     <img
                       src={ingredient.icon}
                       alt={ingredient.name}
@@ -143,7 +143,7 @@ export default function Ingredients() {
                   </div>
                   
                   {/* Dose Badge */}
-                  <span className="text-gold-light text-xs font-bold bg-gold/10 px-3 py-1.5 rounded-lg border border-gold/25 uppercase tracking-wider">
+                  <span className="text-cyan-glow text-xs font-bold bg-cyan-glow/5 px-3 py-1.5 rounded-lg border border-cyan-glow/20 uppercase tracking-wider">
                     {ingredient.dose}
                   </span>
                 </div>
@@ -172,10 +172,10 @@ export default function Ingredients() {
           initial={{ opacity: 0, y: 25 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.6 }}
-          className="mt-20 premium-card p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-gold/20 rounded-[32px] bg-gradient-to-r from-deep-navy to-navy"
+          className="mt-20 premium-card p-8 flex flex-col sm:flex-row items-center justify-between gap-6 border border-blue-primary/20 rounded-[32px] bg-gradient-to-r from-deep-navy to-navy"
         >
           <div className="flex items-center gap-3">
-            <div className="w-2.5 h-2.5 rounded-full bg-gold" style={{ boxShadow: '0 0 10px var(--color-gold)' }} />
+            <div className="w-2.5 h-2.5 rounded-full bg-cyan-glow" style={{ boxShadow: '0 0 10px var(--color-cyan-glow)' }} />
             <span className="text-gray-light text-sm tracking-wider font-semibold">
               {t('ingredients.totalTitle')}
             </span>

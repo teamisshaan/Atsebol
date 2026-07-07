@@ -61,14 +61,14 @@ export default function Navbar() {
       initial={{ y: -80 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      className={`fixed left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl rounded-2xl transition-all duration-500 ${
         scrolled
-          ? 'bg-midnight border-b border-gold/15 shadow-[0_4px_35px_rgba(0,0,0,0.4)]'
-          : 'bg-transparent'
+          ? 'top-4 bg-midnight/85 backdrop-blur-md border border-cyan-glow/20 shadow-[0_12px_40px_rgba(0,0,0,0.6)] py-1.5'
+          : 'top-6 bg-transparent py-3'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-16">
           
           {/* Logo brand wrapper */}
           <a
@@ -76,14 +76,14 @@ export default function Navbar() {
             className="flex items-center gap-3 group"
           >
             <div
-              className="w-9 h-9 rounded-xl bg-gradient-to-br from-gold to-gold-light flex items-center justify-center relative shadow-lg shadow-gold/15 group-hover:scale-105 transition-all duration-300"
+              className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-primary to-cyan-glow flex items-center justify-center relative shadow-lg shadow-blue-primary/15 group-hover:scale-105 transition-all duration-300"
             >
               <span className="text-white font-black text-sm font-serif">
                 A
               </span>
             </div>
-            <span className="text-lg font-serif font-black tracking-[0.15em] text-white group-hover:text-gold-light transition-colors duration-300">
-              ATSEBOL
+            <span className="text-lg font-serif font-black tracking-[0.15em] text-white flex items-center gap-1.5 group-hover:text-cyan-glow transition-colors duration-300">
+              ATSEBOL <span className="text-[10px] bg-cyan-glow/15 text-cyan-glow border border-cyan-glow/30 px-1.5 py-0.5 rounded font-sans tracking-normal uppercase font-bold">Activ</span>
             </span>
           </a>
 
@@ -94,9 +94,9 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className={`relative px-4 py-2 text-xs font-bold tracking-widest uppercase transition-all duration-300 rounded-lg ${
+                className={`relative px-4 py-2.5 text-xs font-bold tracking-widest uppercase transition-all duration-300 rounded-xl ${
                   activeSection === link.href.slice(1)
-                    ? 'text-gold-light'
+                    ? 'text-cyan-glow font-extrabold'
                     : 'text-gray hover:text-white'
                 }`}
               >
@@ -104,8 +104,8 @@ export default function Navbar() {
                 {activeSection === link.href.slice(1) && (
                   <motion.div
                     layoutId="activeNav"
-                    className="absolute bottom-0 left-4 right-4 h-[2px] bg-gold rounded-full"
-                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                    className="absolute inset-0 bg-blue-primary/15 border border-cyan-glow/20 rounded-xl -z-10"
+                    transition={{ type: 'spring', stiffness: 350, damping: 28 }}
                   />
                 )}
               </a>
@@ -114,12 +114,12 @@ export default function Navbar() {
 
           {/* Language Switcher */}
           <div className="hidden md:flex items-center gap-6">
-            <div className="flex items-center bg-navy border border-gold/15 rounded-xl p-1">
+            <div className="flex items-center bg-navy border border-cyan-glow/15 rounded-xl p-1">
               <button
                 onClick={() => i18n.changeLanguage('en')}
-                className={`px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-widest transition-all duration-300 ${
+                className={`px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-widest transition-all duration-300 cursor-pointer ${
                   i18n.language === 'en' || !i18n.language?.startsWith('ru')
-                    ? 'bg-gold text-white shadow-md'
+                    ? 'bg-blue-primary text-white shadow-md shadow-blue-primary/20'
                     : 'text-gray hover:text-white'
                 }`}
               >
@@ -127,9 +127,9 @@ export default function Navbar() {
               </button>
               <button
                 onClick={() => i18n.changeLanguage('ru')}
-                className={`px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-widest transition-all duration-300 ${
+                className={`px-3 py-1.5 rounded-lg text-[10px] font-bold tracking-widest transition-all duration-300 cursor-pointer ${
                   i18n.language?.startsWith('ru')
-                    ? 'bg-gold text-white shadow-md'
+                    ? 'bg-blue-primary text-white shadow-md shadow-blue-primary/20'
                     : 'text-gray hover:text-white'
                 }`}
               >
@@ -146,15 +146,15 @@ export default function Navbar() {
           >
             <motion.span
               animate={mobileOpen ? { rotate: 45, y: 5.5 } : { rotate: 0, y: 0 }}
-              className="w-5 h-[2px] bg-gold-light block"
+              className="w-5 h-[2px] bg-cyan-glow block"
             />
             <motion.span
               animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
-              className="w-5 h-[2px] bg-gold-light block"
+              className="w-5 h-[2px] bg-cyan-glow block"
             />
             <motion.span
               animate={mobileOpen ? { rotate: -45, y: -5.5 } : { rotate: 0, y: 0 }}
-              className="w-5 h-[2px] bg-gold-light block"
+              className="w-5 h-[2px] bg-cyan-glow block"
             />
           </button>
         </div>
@@ -167,7 +167,7 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-midnight border-t border-gold/15 overflow-hidden"
+            className="md:hidden bg-midnight border-t border-cyan-glow/15 overflow-hidden"
           >
             <div className="px-6 py-6 flex flex-col gap-4">
               {navLinks.map((link, i) => (
@@ -178,19 +178,19 @@ export default function Navbar() {
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: i * 0.08 }}
-                  className="text-gray hover:text-gold-light text-sm font-bold tracking-widest uppercase transition-colors duration-200 py-2 border-b border-navy/40"
+                  className="text-gray hover:text-cyan-glow text-sm font-bold tracking-widest uppercase transition-colors duration-200 py-2 border-b border-navy/40"
                 >
                   {navLinks.find(n => n.href === link.href)?.name || link.name}
                 </motion.a>
               ))}
               
               {/* Language Switcher for Mobile */}
-              <div className="flex items-center gap-4 border border-gold/10 p-1.5 rounded-xl mx-auto mt-4 w-max bg-navy">
+              <div className="flex items-center gap-4 border border-cyan-glow/15 p-1.5 rounded-xl mx-auto mt-4 w-max bg-navy">
                 <button
                   onClick={() => { i18n.changeLanguage('en'); setMobileOpen(false); }}
                   className={`px-5 py-2 rounded-lg text-xs font-bold tracking-widest transition-all duration-300 ${
                     i18n.language === 'en' || !i18n.language?.startsWith('ru')
-                      ? 'bg-gold text-white'
+                      ? 'bg-blue-primary text-white'
                       : 'text-gray hover:text-white'
                   }`}
                 >
@@ -200,7 +200,7 @@ export default function Navbar() {
                   onClick={() => { i18n.changeLanguage('ru'); setMobileOpen(false); }}
                   className={`px-5 py-2 rounded-lg text-xs font-bold tracking-widest transition-all duration-300 ${
                     i18n.language?.startsWith('ru')
-                      ? 'bg-gold text-white'
+                      ? 'bg-blue-primary text-white'
                       : 'text-gray hover:text-white'
                   }`}
                 >

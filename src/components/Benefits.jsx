@@ -19,14 +19,14 @@ function Benefit3DCard({ benefit, index, isInView }) {
 
         <div className="relative z-10">
           <motion.div
-            className="text-gold mb-8"
+            className="text-cyan-glow mb-8"
             whileHover={{ scale: 1.12 }}
             transition={{ type: 'spring', stiffness: 300, damping: 18 }}
           >
             {benefit.icon}
           </motion.div>
 
-          <h3 className="font-serif text-xl font-bold text-white mb-4 group-hover:text-gold-light transition-colors duration-300">
+          <h3 className="font-serif text-xl font-bold text-white mb-4 group-hover:text-cyan-glow transition-colors duration-300">
             {benefit.title}
           </h3>
 
@@ -36,7 +36,7 @@ function Benefit3DCard({ benefit, index, isInView }) {
         </div>
 
         {/* Bottom glow line */}
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gradient-to-r from-transparent via-gold/40 to-transparent group-hover:w-3/4 transition-all duration-700" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-glow/40 to-transparent group-hover:w-3/4 transition-all duration-700" />
       </motion.div>
     </motion.div>
   );
@@ -61,7 +61,7 @@ export default function Benefits() {
           <circle cx="24" cy="30" r="4" stroke="currentColor" strokeWidth="1.5" fill="currentColor" fillOpacity="0.1" />
         </svg>
       ),
-      gradient: 'from-gold/10 to-transparent',
+      gradient: 'from-blue-primary/10 to-transparent',
     },
     {
       title: t('benefits.grid.b2.title'),
@@ -73,7 +73,7 @@ export default function Benefits() {
           <path d="M21 26 L24 29 L28 23" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ),
-      gradient: 'from-emerald/10 to-transparent',
+      gradient: 'from-cyan-glow/10 to-transparent',
     },
     {
       title: t('benefits.grid.b3.title'),
@@ -86,7 +86,7 @@ export default function Benefits() {
           <line x1="16" y1="34" x2="32" y2="34" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
         </svg>
       ),
-      gradient: 'from-gold/10 to-transparent',
+      gradient: 'from-blue-primary/10 to-transparent',
     },
     {
       title: t('benefits.grid.b4.title'),
@@ -99,7 +99,7 @@ export default function Benefits() {
           <circle cx="24" cy="24" r="3" fill="currentColor" opacity="0.3" />
         </svg>
       ),
-      gradient: 'from-emerald/10 to-transparent',
+      gradient: 'from-cyan-glow/10 to-transparent',
     },
     {
       title: t('benefits.grid.b5.title'),
@@ -110,7 +110,7 @@ export default function Benefits() {
           <path d="M14 32 L20 20 L26 28 L32 16 L38 24" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       ),
-      gradient: 'from-gold/10 to-transparent',
+      gradient: 'from-blue-primary/10 to-transparent',
     },
     {
       title: t('benefits.grid.b6.title'),
@@ -122,7 +122,7 @@ export default function Benefits() {
           <path d="M22 20 L24 24 L26 20" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
         </svg>
       ),
-      gradient: 'from-emerald/10 to-transparent',
+      gradient: 'from-cyan-glow/10 to-transparent',
     },
   ];
 
@@ -135,7 +135,7 @@ export default function Benefits() {
       <motion.div
         animate={{ y: [0, -25, 0], x: [0, 15, 0] }}
         transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-1/3 right-1/4 w-96 h-96 bg-gold/3 rounded-full blur-[200px]"
+        className="absolute top-1/3 right-1/4 w-96 h-96 bg-blue-primary/4 rounded-full blur-[200px]"
       />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
@@ -151,14 +151,14 @@ export default function Benefits() {
               initial={{ width: 0 }}
               animate={isInView ? { width: 32 } : {}}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="h-[1px] bg-gold/50"
+              className="h-[1px] bg-blue-primary/50"
             />
-            <span className="text-gold text-xs tracking-[0.3em] uppercase">{t('benefits.subtitle')}</span>
+            <span className="text-cyan-glow text-xs tracking-[0.3em] uppercase">{t('benefits.subtitle')}</span>
             <motion.div
               initial={{ width: 0 }}
               animate={isInView ? { width: 32 } : {}}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="h-[1px] bg-gold/50"
+              className="h-[1px] bg-blue-primary/50"
             />
           </motion.div>
 
@@ -194,7 +194,7 @@ export default function Benefits() {
             transition={{ duration: 0.8 }}
           >
             <motion.div
-              className="w-8 h-[2px] bg-gold/50 mb-6"
+              className="w-8 h-[2px] bg-blue-primary/50 mb-6"
               initial={{ width: 0 }}
               animate={audienceInView ? { width: 32 } : {}}
               transition={{ duration: 0.8 }}
@@ -219,10 +219,10 @@ export default function Benefits() {
                   className="flex items-center gap-3 text-gray-light group"
                 >
                   <motion.div
-                    className="w-2 h-2 rounded-full bg-gold flex-shrink-0"
-                    whileHover={{ scale: 1.5, boxShadow: '0 0 10px rgba(249,115,22,0.5)' }}
+                    className="w-2 h-2 rounded-full bg-cyan-glow flex-shrink-0"
+                    whileHover={{ scale: 1.5, boxShadow: '0 0 10px rgba(0,240,255,0.5)' }}
                   />
-                  <span className="text-sm group-hover:text-gold-light transition-colors duration-300">{item}</span>
+                  <span className="text-sm group-hover:text-cyan-glow transition-colors duration-300">{item}</span>
                 </motion.li>
               ))}
             </ul>
@@ -241,7 +241,7 @@ export default function Benefits() {
               {[0, 1].map((ring) => (
                 <div
                   key={ring}
-                  className="absolute inset-0 rounded-full border border-gold/8"
+                  className="absolute inset-0 rounded-full border border-cyan-glow/8"
                   style={{
                     margin: `${ring * 50}px`,
                     willChange: 'transform',
@@ -249,12 +249,12 @@ export default function Benefits() {
                   }}
                 >
                   <div
-                    className="absolute w-2 h-2 rounded-full bg-gold/40"
+                    className="absolute w-2 h-2 rounded-full bg-cyan-glow/40"
                     style={{
                       top: ring % 2 === 0 ? '0' : '50%',
                       left: ring % 2 === 0 ? '50%' : '0',
                       transform: 'translate(-50%, -50%)',
-                      boxShadow: '0 0 8px rgba(249,115,22,0.3)',
+                      boxShadow: '0 0 8px rgba(0,240,255,0.3)',
                     }}
                   />
                 </div>
@@ -276,13 +276,13 @@ export default function Benefits() {
                     <img
                       src={floatingLeavesImg}
                       alt="Floating Leaves"
-                      className="w-48 h-48 object-contain mix-blend-multiply drop-shadow-xl"
+                      className="w-48 h-48 object-contain mix-blend-multiply drop-shadow-xl opacity-75"
                       style={{ transform: 'translateZ(40px)' }}
                     />
                   </motion.div>
                   <div className="mt-[-20px] flex flex-col items-center relative z-10" style={{ transform: 'translateZ(50px)' }}>
-                    <p className="text-gold font-serif text-3xl font-bold drop-shadow-sm">Lithera</p>
-                    <p className="text-navy font-bold text-xs tracking-widest bg-[#ffffff]/60 px-3 py-1 rounded-full mt-2 backdrop-blur-md border border-gold/20 shadow-sm">{t('benefits.audience.badge')}</p>
+                    <p className="text-cyan-glow font-serif text-3xl font-bold drop-shadow-sm">Atsebol</p>
+                    <p className="text-midnight font-bold text-xs tracking-widest bg-[#ffffff]/60 px-3 py-1 rounded-full mt-2 backdrop-blur-md border border-cyan-glow/20 shadow-sm">{t('benefits.audience.badge')}</p>
                   </div>
                 </motion.div>
               </div>

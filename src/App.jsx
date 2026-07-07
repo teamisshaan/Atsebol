@@ -2,6 +2,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
 import Science from './components/Science';
+import DualActionWidget from './components/DualActionWidget';
 import Ingredients from './components/Ingredients';
 import Footer from './components/Footer';
 
@@ -13,6 +14,7 @@ function App() {
         <Hero />
         <About />
         <Science />
+        <DualActionWidget />
         <Ingredients />
       </main>
       <Footer />

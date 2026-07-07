@@ -63,8 +63,8 @@ export default function About() {
     <section id="about" className="relative py-20 md:py-32 lg:py-40 overflow-hidden" ref={ref}>
       {/* Background divider */}
       <div className="absolute top-0 left-0 right-0 section-divider" />
-      <div className="absolute bottom-1/4 right-0 w-80 h-80 bg-gold/3 rounded-full blur-[140px]" />
-      <div className="absolute top-1/4 left-0 w-64 h-64 bg-emerald/3 rounded-full blur-[100px]" />
+      <div className="absolute bottom-1/4 right-0 w-80 h-80 bg-blue-primary/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/4 left-0 w-64 h-64 bg-cyan-glow/3 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         
@@ -76,9 +76,9 @@ export default function About() {
             transition={{ duration: 0.5 }}
             className="flex items-center justify-center gap-3 mb-6"
           >
-            <div className="h-[1px] w-8 bg-gold/40" />
-            <span className="text-gold text-xs tracking-[0.25em] uppercase font-bold">{t('about.subtitle')}</span>
-            <div className="h-[1px] w-8 bg-gold/40" />
+            <div className="h-[1px] w-8 bg-cyan-glow/40" />
+            <span className="text-cyan-glow text-xs tracking-[0.25em] uppercase font-bold">{t('about.subtitle')}</span>
+            <div className="h-[1px] w-8 bg-cyan-glow/40" />
           </motion.div>
 
           <motion.h2
@@ -105,17 +105,41 @@ export default function About() {
         <div className="mb-20 md:mb-24 grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
           
           {/* Left Block - Silhouette Visualizer */}
-          <div className="lg:col-span-5 premium-card bg-deep-navy/35 p-6 sm:p-8 flex items-center justify-center overflow-hidden border border-gold/10 rounded-[32px] min-h-[380px] sm:min-h-[420px]">
-            <div className="absolute inset-0 bg-gradient-to-tr from-gold/5 via-transparent to-emerald/5 pointer-events-none" />
+          <div className="lg:col-span-5 premium-card bg-deep-navy/35 p-6 sm:p-8 flex items-center justify-center overflow-hidden border border-blue-primary/20 rounded-[32px] min-h-[380px] sm:min-h-[420px]">
+            <div className="absolute inset-0 bg-gradient-to-tr from-blue-primary/10 via-transparent to-cyan-glow/10 pointer-events-none" />
             
             <div className="relative w-full max-w-[180px] sm:max-w-[200px] select-none">
-              <svg viewBox="0 0 200 400" className="w-full h-auto text-gold/20 stroke-current fill-none" strokeWidth="2">
-                <circle cx="100" cy="42" r="12" />
-                <path d="M100 54 L100 175" />
-                <path d="M100 78 L55 105 L35 140" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M100 78 L145 105 L165 140" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M100 175 L85 250 L75 330 M75 330 L65 340" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M100 175 L115 250 L125 330 M125 330 L135 340" strokeLinecap="round" strokeLinejoin="round" />
+              <svg viewBox="0 0 200 400" className="w-full h-auto text-blue-primary/20 stroke-current fill-none" strokeWidth="2">
+                <defs>
+                  <radialGradient id="bodyGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="var(--color-cyan-glow)" stopOpacity="0.45" />
+                    <stop offset="100%" stopColor="var(--color-blue-primary)" stopOpacity="0.05" />
+                  </radialGradient>
+                </defs>
+                <g className="opacity-80">
+                  {/* Chest / Torso scan */}
+                  <path d="M90 60 C90 60 110 60 110 60 C118 75 125 110 115 150 C110 170 90 170 85 150 C75 110 82 75 90 60 Z" fill="url(#bodyGrad)" stroke="var(--color-blue-primary)" strokeWidth="1.5" opacity="0.4" />
+                  {/* Head */}
+                  <circle cx="100" cy="38" r="14" fill="url(#bodyGrad)" stroke="var(--color-blue-primary)" strokeWidth="1.5" opacity="0.4" />
+                  {/* Spine */}
+                  <path d="M100 55 L100 175" stroke="var(--color-cyan-glow)" strokeWidth="2.5" strokeDasharray="4,4" opacity="0.5" />
+                  
+                  {/* Left arm */}
+                  <path d="M85 75 L55 105 L35 140" stroke="var(--color-blue-primary)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" opacity="0.25" />
+                  <path d="M85 75 L55 105 L35 140" stroke="var(--color-cyan-glow)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.6" />
+                  
+                  {/* Right arm */}
+                  <path d="M115 75 L145 105 L165 140" stroke="var(--color-blue-primary)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" opacity="0.25" />
+                  <path d="M115 75 L145 105 L165 140" stroke="var(--color-cyan-glow)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.6" />
+                  
+                  {/* Left Leg */}
+                  <path d="M90 175 L85 250 L75 330 L65 340" stroke="var(--color-blue-primary)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" opacity="0.25" />
+                  <path d="M90 175 L85 250 L75 330 L65 340" stroke="var(--color-cyan-glow)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.6" />
+                  
+                  {/* Right Leg */}
+                  <path d="M110 175 L115 250 L125 330 L135 340" stroke="var(--color-blue-primary)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" opacity="0.25" />
+                  <path d="M110 175 L115 250 L125 330 L135 340" stroke="var(--color-cyan-glow)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.6" />
+                </g>
               </svg>
 
               {joints.map((joint) => {
@@ -124,11 +148,12 @@ export default function About() {
                   <button
                     key={joint.id}
                     onClick={() => setSelectedJointId(joint.id)}
-                    className="absolute w-7 h-7 -translate-x-1/2 -translate-y-1/2 focus:outline-none cursor-pointer group"
+                    className="absolute w-7 h-7 -translate-x-1/2 -translate-y-1/2 focus:outline-none cursor-pointer group z-20"
                     style={{ left: joint.x, top: joint.y }}
                   >
-                    <span className={`absolute inset-0 rounded-full bg-gold transition-all duration-300 ${isSelected ? 'scale-150 opacity-20' : 'scale-100 opacity-5 group-hover:scale-125'}`} />
-                    <span className={`absolute top-1.5 left-1.5 w-4 h-4 rounded-full border-2 border-midnight transition-all duration-300 ${isSelected ? 'bg-gold scale-110' : 'bg-gold/40 group-hover:bg-gold'}`} />
+                    <span className={`absolute inset-0 rounded-full bg-cyan-glow transition-all duration-500 animate-ping opacity-75 ${isSelected ? 'scale-150' : 'hidden group-hover:block scale-100'}`} />
+                    <span className={`absolute inset-0 rounded-full bg-cyan-glow/30 transition-all duration-300 ${isSelected ? 'scale-150 opacity-40' : 'scale-100 opacity-10 group-hover:scale-125'}`} />
+                    <span className={`absolute top-1.5 left-1.5 w-4 h-4 rounded-full border-2 border-midnight transition-all duration-300 ${isSelected ? 'bg-green-active scale-125 shadow-[0_0_12px_rgba(16,185,129,0.8)]' : 'bg-cyan-glow/60 group-hover:bg-green-active group-hover:scale-110'}`} />
                   </button>
                 );
               })}
@@ -137,9 +162,9 @@ export default function About() {
 
           {/* Right Block - Clean Panel (No backdrop-blur to avoid scroll lag) */}
           <div className="lg:col-span-7">
-            <div className="premium-card p-6 sm:p-10 lg:p-12 border border-gold/10 rounded-[32px] bg-deep-navy relative overflow-hidden flex flex-col justify-between min-h-[320px] sm:min-h-[380px]">
+            <div className="premium-card p-6 sm:p-10 lg:p-12 border border-blue-primary/20 rounded-[32px] bg-deep-navy relative overflow-hidden flex flex-col justify-between h-full min-h-[320px] sm:min-h-[380px]">
               <div>
-                <span className="text-gold text-xs tracking-[0.25em] uppercase font-bold mb-4 block">
+                <span className="text-cyan-glow text-xs tracking-[0.25em] uppercase font-bold mb-4 block">
                   {currentLang === 'ru' ? 'Направленное Облегчение' : 'Targeted Relief Area'}
                 </span>
                 <h3 className="font-serif text-3xl font-extrabold text-white mb-6">
@@ -151,7 +176,7 @@ export default function About() {
               </div>
 
               <div className="flex items-center gap-3 border-t border-white/5 pt-6 text-gray text-xs tracking-wider">
-                <svg viewBox="0 0 24 24" className="w-5 h-5 text-gold/60 fill-none stroke-current" strokeWidth="2">
+                <svg viewBox="0 0 24 24" className="w-5 h-5 text-cyan-glow/60 fill-none stroke-current" strokeWidth="2">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15.042 21.672L13.684 16.6m0 0l-2.51 2.225.569-9.47 5.227 7.917-3.286-1.39zM8.678 16.276a9 9 0 11.258.261l-.258-.261z" />
                 </svg>
                 <span>
@@ -166,8 +191,8 @@ export default function About() {
         {/* Feature Highlights Grid */}
         <div className="grid md:grid-cols-3 gap-8">
           {features.map((feature) => (
-            <div key={feature.title} className="premium-card premium-card-hover p-8 lg:p-10 border border-gold/10 rounded-3xl">
-              <div className="text-gold mb-6 inline-flex p-3 rounded-xl bg-navy/60 border border-gold/10">
+            <div key={feature.title} className="premium-card premium-card-hover p-8 lg:p-10 border border-blue-primary/15 rounded-3xl">
+              <div className="text-cyan-glow mb-6 inline-flex p-3 rounded-xl bg-navy/60 border border-blue-primary/20">
                 {feature.icon}
               </div>
               <h3 className="font-serif text-xl font-bold text-white mb-4">
@@ -189,7 +214,7 @@ export default function About() {
             { value: t('about.stats.s4.value'), label: t('about.stats.s4.label') },
           ].map((stat) => (
             <div key={stat.label} className="text-center">
-              <div className="text-3xl lg:text-4xl font-serif font-black copper-text mb-2">
+              <div className="text-3xl lg:text-4xl font-serif font-black gold-text mb-2">
                 {stat.value}
               </div>
               <p className="text-gray text-xs tracking-wider uppercase">{stat.label}</p>

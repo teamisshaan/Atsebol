@@ -8,23 +8,23 @@ function FAQItem({ faq, isOpen, onToggle, index, isInView }) {
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: 0.1 + index * 0.1 }}
-      className="border-b border-gold/10 last:border-b-0"
+      className="border-b border-blue-primary/10 last:border-b-0"
     >
       <button
         onClick={onToggle}
-        className="w-full flex items-center justify-between py-7 text-left group"
+        className="w-full flex items-center justify-between py-7 text-left group cursor-pointer"
         aria-expanded={isOpen}
       >
         <span className="flex items-center gap-4">
           <motion.span
-            className="text-gold/70 font-serif text-lg font-bold"
-            animate={isOpen ? { scale: 1.1, color: 'rgba(249,115,22,0.9)' } : { scale: 1 }}
+            className="text-cyan-glow/70 font-serif text-lg font-bold"
+            animate={isOpen ? { scale: 1.1, color: 'rgba(0,240,255,0.9)' } : { scale: 1 }}
             transition={{ duration: 0.3 }}
           >
             {String(index + 1).padStart(2, '0')}
           </motion.span>
           <span className={`font-serif text-lg sm:text-xl transition-colors duration-300 ${
-            isOpen ? 'text-gold-light' : 'text-white group-hover:text-gold-light'
+            isOpen ? 'text-cyan-glow' : 'text-white group-hover:text-cyan-glow'
           }`}>
             {faq.q}
           </span>
@@ -35,8 +35,8 @@ function FAQItem({ faq, isOpen, onToggle, index, isInView }) {
           transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
           className={`flex-shrink-0 ml-4 w-8 h-8 rounded-full border flex items-center justify-center transition-all duration-300 ${
             isOpen
-              ? 'border-gold bg-gold/10 text-gold shadow-[0_0_12px_rgba(249,115,22,0.2)]'
-              : 'border-gold/30 text-gold/60 group-hover:border-gold/50'
+              ? 'border-cyan-glow bg-cyan-glow/10 text-cyan-glow shadow-[0_0_12px_rgba(0,240,255,0.2)]'
+              : 'border-cyan-glow/30 text-cyan-glow/60 group-hover:border-cyan-glow/50'
           }`}
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -90,7 +90,7 @@ export default function FAQ() {
       <motion.div
         animate={{ y: [0, -20, 0], scale: [1, 1.1, 1] }}
         transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-0 left-1/4 w-80 h-80 bg-gold/3 rounded-full blur-[150px]"
+        className="absolute bottom-0 left-1/4 w-80 h-80 bg-blue-primary/4 rounded-full blur-[150px] pointer-events-none"
       />
 
       <div className="max-w-4xl mx-auto px-6 lg:px-8">
@@ -106,14 +106,14 @@ export default function FAQ() {
               initial={{ width: 0 }}
               animate={isInView ? { width: 32 } : {}}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="h-[1px] bg-gold/50"
+              className="h-[1px] bg-blue-primary/50"
             />
-            <span className="text-gold text-xs tracking-[0.3em] uppercase">{t('faq.subtitle')}</span>
+            <span className="text-cyan-glow text-xs tracking-[0.3em] uppercase">{t('faq.subtitle')}</span>
             <motion.div
               initial={{ width: 0 }}
               animate={isInView ? { width: 32 } : {}}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="h-[1px] bg-gold/50"
+              className="h-[1px] bg-blue-primary/50"
             />
           </motion.div>
 

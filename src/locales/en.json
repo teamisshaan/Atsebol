@@ -204,6 +204,22 @@
       "b4": "No Sticky Residue"
     }
   },
+  "dualAction": {
+    "subtitle": "Visual Simulator",
+    "title1": "Experience the",
+    "title2": "Dual-Action Relief.",
+    "desc": "Toggle the tabs below to simulate how Atsebol Active Gel works through two scientifically optimized phases.",
+    "cooling": "Phase 1: Cooling",
+    "coolingTitle": "Cooling Counter-Irritant",
+    "coolingDesc": "Immediately on application, the natural Peppermint Crystals (Pudina Satva) and Eucalyptus (Nilgiri) oil start evaporating. This quick drop in localized temperature stimulates cold-sensitive TRPM8 receptors, which effectively blocks pain gates in the nervous system to soothe aches instantly.",
+    "warming": "Phase 2: Warming",
+    "warmingTitle": "Deep Tissue Vasodilation",
+    "warmingDesc": "Following the cooling phase, Camphor (Kapoor) and Capsicum (Mircha) extract activate the warming TRPV1 receptors. This dilates capillaries and speeds up micro-circulation to the joints and muscles, flushing out stiffness-inducing lactic acid while delivering nutrient-rich oxygen.",
+    "activeBotanicals": "Active Botanicals",
+    "sensation": "Sensation",
+    "coolSensation": "Ice-cool & Numbing",
+    "warmSensation": "Therapeutic & Relaxing"
+  },
   "footer": {
     "desc": "A natural pain relief gel combining 7 potent Ayurvedic oils for joint and muscle recovery. Designed to keep you moving, rooted in nature.",
     "madeWith": "Made with",

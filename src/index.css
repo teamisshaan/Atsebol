@@ -2,19 +2,22 @@
 @import "tailwindcss";
 
 @theme {
-  --color-midnight: #0a120f; /* Deep Forest Black */
-  --color-deep-navy: #101d19; /* Deep Pine */
-  --color-navy: #172a24; /* Muted Forest Green */
-  --color-soft-navy: #2d4a3e; /* Sage Leaf Green */
-  --color-gold: #ff6b35; /* Warming Copper Orange */
-  --color-gold-light: #ff9f1c; /* Bright Amber */
-  --color-gold-pale: #fdf0d5; /* Warm Cream */
-  --color-champagne: #1e3a8a;
+  --color-midnight: #030712; /* Deepest Midnight Blue-Black */
+  --color-deep-navy: #070f26; /* Deep Royal Navy Space */
+  --color-navy: #0e1c3e; /* Mid Royal Navy */
+  --color-soft-navy: #1b3264; /* Slate Royal Indigo */
+  --color-blue-primary: #0e3cf6; /* Acebol Royal Blue */
+  --color-cyan-glow: #00f0ff; /* Cooling Neon Cyan */
+  --color-green-active: #10b981; /* Healing Emerald Green */
+  --color-gold: #facc15; /* Bright Brand Yellow */
+  --color-gold-light: #fde047; /* Bright Amber Yellow */
+  --color-gold-pale: #fef9c3; /* Soft Gold Tint */
+  --color-accent-red: #ef4444; /* Cursive Logo Red */
   --color-white: #ffffff;
-  --color-gray-light: #d1dbd7; /* Pale Sage Silver */
-  --color-gray: #8ca399; /* Muted Sage Gray */
-  --color-emerald: #2ec4b6; /* Cooling Mint */
-  --color-emerald-light: #2a9d8f; /* Deep Mint */
+  --color-gray-light: #e2e8f0; /* Light Slate Gray */
+  --color-gray: #94a3b8; /* Muted Slate Gray */
+  --color-emerald: #06b6d4; /* Cooling Cyan */
+  --color-emerald-light: #0891b2; /* Deep Cyan */
 
   --font-serif: 'Plus Jakarta Sans', system-ui, sans-serif; /* High-end active headings */
   --font-sans: 'Inter', system-ui, sans-serif;
@@ -42,19 +45,21 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-gold);
+  background: var(--color-blue-primary);
   border-radius: 3px;
 }
 
-/* Premium Organic Card */
+/* Premium Card with Glassmorphism and GPU Acceleration */
 .premium-card {
-  background: rgba(16, 29, 25, 0.7);
+  background: rgba(7, 15, 38, 0.7);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 107, 53, 0.12);
+  border: 1px solid rgba(14, 60, 246, 0.15);
   border-radius: 24px;
   position: relative;
   overflow: hidden;
+  will-change: transform, border-color, box-shadow;
+  transform: translate3d(0, 0, 0);
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -69,11 +74,11 @@ body {
 }
 
 .premium-card-hover:hover {
-  border-color: rgba(255, 107, 53, 0.35);
+  border-color: rgba(0, 240, 255, 0.35);
   box-shadow: 
-    0 12px 40px rgba(0, 0, 0, 0.25),
-    0 0 30px rgba(255, 107, 53, 0.08);
-  transform: translateY(-4px);
+    0 12px 40px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(0, 240, 255, 0.1);
+  transform: translate3d(0, -4px, 0);
 }
 
 /* Gold Gradient Text */
@@ -85,7 +90,7 @@ body {
 }
 
 .copper-text {
-  background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 100%);
+  background: linear-gradient(135deg, var(--color-cyan-glow) 0%, var(--color-blue-primary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -94,26 +99,71 @@ body {
 /* Section divider */
 .section-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
-  opacity: 0.15;
+  background: linear-gradient(90deg, transparent, var(--color-blue-primary), transparent);
+  opacity: 0.2;
 }
 
 .hero-gradient {
   background: 
-    radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 10% 80%, rgba(46, 196, 182, 0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(14, 60, 246, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 10% 80%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
     linear-gradient(180deg, var(--color-midnight) 0%, var(--color-deep-navy) 100%);
 }
 
-/* Asymmetric Image Border-Radius (Modern/Botanical style) */
+/* Asymmetric Image Border-Radius (Modern/Botanical style) - GPU Optimized */
 .organic-mask {
   border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(16, 29, 25, 0.9), rgba(23, 42, 36, 0.7));
-  border: 2px solid rgba(255, 107, 53, 0.2);
+  background: linear-gradient(135deg, rgba(7, 15, 38, 0.9), rgba(14, 28, 62, 0.7));
+  border: 2px solid rgba(0, 240, 255, 0.2);
+  will-change: border-radius;
+  transform: translate3d(0, 0, 0);
   transition: border-radius 1s ease-in-out;
 }
 
 .organic-mask:hover {
   border-radius: 40% 60% 30% 70% / 60% 40% 60% 40%;
 }
+
+/* GPU Accelerated Smooth Floater class */
+@keyframes gpuFloat {
+  0% { transform: translate3d(0, 0px, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+  100% { transform: translate3d(0, 0px, 0); }
+}
+
+.gpu-float {
+  animation: gpuFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes particleFloatUp {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(0, -420px, 0);
+    opacity: 0;
+  }
+}
+
+.particle-float {
+  animation: particleFloatUp 10s linear infinite;
+  will-change: transform, opacity;
+}
+
+.glass-card {
+  background: rgba(7, 15, 38, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(14, 60, 246, 0.15);
+  border-radius: 24px;
+}
+
