@@ -102,7 +102,7 @@ export default function Hero() {
             >
               {/* Product Box */}
               <img
-                src="/atsebol-box.png"
+                src="/atsebol-photo.jpg"
                 alt="Atsebol Active Gel Joint Relief product mockup"
                 className="w-full max-h-[92%] object-contain relative z-10 drop-shadow-[0_15px_30px_rgba(7,15,38,0.25)] gpu-float"
               />
